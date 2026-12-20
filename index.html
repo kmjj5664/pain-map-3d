@@ -276,7 +276,7 @@
 
   .mode-tabs {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     gap: 5px;
     background: rgba(255, 255, 255, 0.05);
     padding: 4px;
@@ -346,6 +346,7 @@
     padding-bottom: 1px;
   }
   .quick-regions::-webkit-scrollbar { display: none; }
+  .quick-regions.hidden { display: none; }
   .chip {
     flex: 0 0 auto;
     min-height: 36px;
@@ -855,9 +856,10 @@
     <div class="stage-controls">
       <div class="control-bar">
         <div class="mode-tabs">
-          <button class="mode-btn" data-mode="outer">겉 · 근육/표면</button>
-          <button class="mode-btn active" data-mode="xray">반투명 투시</button>
-          <button class="mode-btn" data-mode="inner">속 · 내부 장기</button>
+          <button class="mode-btn" data-mode="skin">피부</button>
+          <button class="mode-btn" data-mode="muscle">근육</button>
+          <button class="mode-btn active" data-mode="xray">투시</button>
+          <button class="mode-btn" data-mode="inner">장기</button>
         </div>
 
         <div class="depth-row">
@@ -865,7 +867,7 @@
           <input type="range" id="depth-slider" min="0" max="100" value="38" aria-label="투시 깊이 조절">
         </div>
 
-        <div class="quick-regions" id="quick-regions">
+        <div class="quick-regions" id="quick-organs">
           <button class="chip" data-pick="stomach">위</button>
           <button class="chip" data-pick="liver">간</button>
           <button class="chip" data-pick="gallbladder">담낭</button>
@@ -877,8 +879,46 @@
           <button class="chip" data-pick="kidney_l">좌신장</button>
           <button class="chip" data-pick="heart">심장</button>
           <button class="chip" data-pick="lung_r">우폐</button>
+          <button class="chip" data-pick="lung_l">좌폐</button>
+          <button class="chip" data-pick="trachea">기관지</button>
           <button class="chip" data-pick="bladder">방광</button>
+          <button class="chip" data-pick="spleen">비장</button>
+          <button class="chip" data-pick="brain">뇌</button>
           <button class="chip" data-pick="spine_lumbar">허리/요추</button>
+        </div>
+        <div class="quick-regions hidden" id="quick-muscles">
+          <button class="chip" data-base="pectoralis_major">대흉근</button>
+          <button class="chip" data-base="rectus_upper1">복직근</button>
+          <button class="chip" data-base="external_oblique">외복사근</button>
+          <button class="chip" data-base="trapezius_upper">승모근</button>
+          <button class="chip" data-base="deltoid">삼각근</button>
+          <button class="chip" data-base="latissimus">광배근</button>
+          <button class="chip" data-base="erector_spinae">척추기립근</button>
+          <button class="chip" data-base="serratus_anterior">전거근</button>
+          <button class="chip" data-base="rhomboid">능형근</button>
+          <button class="chip" data-base="sternocleidomastoid">흉쇄유돌근</button>
+          <button class="chip" data-base="biceps">상완이두근</button>
+          <button class="chip" data-base="triceps">상완삼두근</button>
+          <button class="chip" data-base="forearm">전완근</button>
+          <button class="chip" data-base="gluteus">대둔근</button>
+          <button class="chip" data-base="rectus_femoris">대퇴사두근</button>
+          <button class="chip" data-base="hamstring">햄스트링</button>
+          <button class="chip" data-base="adductor">내전근</button>
+          <button class="chip" data-base="gastroc_medial">비복근</button>
+          <button class="chip" data-base="tibialis_anterior">전경골근</button>
+        </div>
+        <div class="quick-regions hidden" id="quick-skin">
+          <button class="chip" data-skin="0">머리</button>
+          <button class="chip" data-skin="1">목</button>
+          <button class="chip" data-skin="2">가슴</button>
+          <button class="chip" data-skin="3">배</button>
+          <button class="chip" data-skin="4">허리(등)</button>
+          <button class="chip" data-skin="5">팔</button>
+          <button class="chip" data-skin="6">손목·손</button>
+          <button class="chip" data-skin="7">허벅지</button>
+          <button class="chip" data-skin="8">무릎</button>
+          <button class="chip" data-skin="9">종아리</button>
+          <button class="chip" data-skin="10">발목·발</button>
         </div>
       </div>
     </div>
@@ -891,7 +931,7 @@
       <div class="panel-title-wrap">
         <div class="tag-row" id="panel-tags"></div>
         <h2 id="panel-title">아픈 부위를 콕 짚어주세요</h2>
-        <p id="panel-subtitle">겉(근육·관절)과 속(내부 장기)을 모두 탭할 수 있어요</p>
+        <p id="panel-subtitle">피부·근육·투시·장기 레이어에서 아픈 곳을 콕 짚어보세요</p>
       </div>
       <button class="close-btn" id="btn-close-panel" aria-label="닫기">×</button>
     </div>
@@ -901,8 +941,8 @@
         <div class="big-dot">⌖</div>
         <h3>3D 인체를 돌려가며 선택해 보세요</h3>
         <p>
-          <strong>반투명 투시</strong>나 <strong>속 · 내부 장기</strong> 모드에서는 복부나 가슴 안쪽의 장기(위·간·맹장·췌장·신장·심장 등)를 직접 가리킬 수 있어요.<br><br>
-          아래 <strong>깊이 슬라이더</strong>를 오른쪽으로 밀면 앞쪽 장기가 투명해져 등 쪽의 췌장·신장·척추까지 정확히 짚을 수 있습니다.
+          <strong>피부</strong> 모드에서는 겉면을, <strong>근육</strong> 모드에서는 세분화된 근육(대흉근·복직근·승모근·삼두근·대퇴사두근 등)을 하나하나 직접 짚을 수 있어요.<br><br>
+          <strong>투시</strong>·<strong>장기</strong> 모드에서는 복부와 가슴 안쪽의 정밀 모델링 장기(뇌·기관지·심장·폐·간·담낭·위·췌장·비장·신장·대장·소장·맹장·방광)와 갈비뼈·척추·골반을 확인할 수 있어요. 아래 <strong>깊이 슬라이더</strong>를 오른쪽으로 밀면 앞쪽 장기가 투명해져 등 쪽의 췌장·신장·척추까지 정확히 짚을 수 있습니다.
         </p>
       </div>
       <div class="disclaimer">
@@ -931,14 +971,6 @@
 <script>
 (() => {
   'use strict';
-
-  /* =====================================================================
-     1. ANATOMICAL DATABASE (Internal Organs + External Regions)
-     Coordinate space: Y = 0 (feet) to ~1.76 (top of head),
-     +X = anatomical LEFT (viewer's right when facing front),
-     -X = anatomical RIGHT (viewer's left when facing front),
-     +Z = front (anterior), -Z = back (posterior)
-  ===================================================================== */
 
   const INTERNAL_ORGANS = [
     {
@@ -1683,15 +1715,17 @@
   /* =====================================================================
      2. PURE WEBGL 3D ENGINE (ZERO EXTERNAL LIBRARIES)
   ===================================================================== */
+  window.__painMapStatus = { ready: false, error: null, mode: 'xray' };
 
   const canvas = document.getElementById('glcanvas');
   const gl = canvas.getContext('webgl', { antialias: true, alpha: true, premultipliedAlpha: false });
   if (!gl) {
     document.body.innerHTML = '<div style="padding:32px;color:#fff;font-family:sans-serif;text-align:center;">이 브라우저에서는 3D WebGL을 실행할 수 없어요. 최신 Chrome·Safari에서 열어주세요.</div>';
+    window.__painMapStatus.error = 'no-webgl';
     return;
   }
 
-  // Matrix math helpers (Column-major 4x4)
+  // ---- Matrix math helpers (Column-major) ----
   const M4 = {
     identity: () => new Float32Array([1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1]),
     perspective: (fovy, aspect, near, far) => {
@@ -1769,19 +1803,49 @@
     ]
   };
 
-  // Shader with clean Phong + Fresnel rim light (gives gorgeous frosted glass anatomy!)
+  // 3x3 column-major helpers (for part rotation)
+  const M3 = {
+    identity: () => new Float32Array([1,0,0, 0,1,0, 0,0,1]),
+    rotX: (a) => { const c = Math.cos(a), s = Math.sin(a); return new Float32Array([1,0,0, 0,c,s, 0,-s,c]); },
+    rotY: (a) => { const c = Math.cos(a), s = Math.sin(a); return new Float32Array([c,0,-s, 0,1,0, s,0,c]); },
+    rotZ: (a) => { const c = Math.cos(a), s = Math.sin(a); return new Float32Array([c,s,0, -s,c,0, 0,0,1]); },
+    mul: (a, b) => {
+      const o = new Float32Array(9);
+      for (let c = 0; c < 3; c++) {
+        for (let r = 0; r < 3; r++) {
+          o[c*3 + r] = a[r]*b[c*3] + a[3 + r]*b[c*3 + 1] + a[6 + r]*b[c*3 + 2];
+        }
+      }
+      return o;
+    },
+    transpose: (m) => new Float32Array([m[0],m[3],m[6], m[1],m[4],m[7], m[2],m[5],m[8]]),
+    apply: (m, v) => [m[0]*v[0] + m[3]*v[1] + m[6]*v[2], m[1]*v[0] + m[4]*v[1] + m[7]*v[2], m[2]*v[0] + m[5]*v[1] + m[8]*v[2]],
+    euler: (rx, ry, rz) => M3.mul(M3.rotZ(rz), M3.mul(M3.rotY(ry), M3.rotX(rx)))
+  };
+  const IDENT3 = M3.identity();
+  const ZERO3 = [0, 0, 0];
+
+  // ---- Shaders: Phong + Fresnel rim + material patterns ----
   const vsSource = `
     attribute vec3 aPos;
     attribute vec3 aNorm;
+    attribute vec2 aUv;
     uniform mat4 uVP;
     uniform vec3 uTranslate;
     uniform vec3 uScale;
+    uniform vec3 uOffset;
+    uniform mat3 uRot;
     varying vec3 vNorm;
     varying vec3 vWorld;
+    varying vec2 vUv;
+    varying vec3 vLocal;
     void main() {
-      vec3 world = aPos * uScale + uTranslate;
+      vec3 localPos = aPos * uScale;
+      vec3 world = uTranslate + uRot * localPos + uOffset;
       vWorld = world;
-      vNorm = normalize(aNorm / max(uScale, vec3(0.001)));
+      vNorm = normalize(uRot * (aNorm / max(uScale, vec3(0.001))));
+      vUv = aUv;
+      vLocal = aPos;
       gl_Position = uVP * vec4(world, 1.0);
     }
   `;
@@ -1789,28 +1853,88 @@
     precision mediump float;
     varying vec3 vNorm;
     varying vec3 vWorld;
+    varying vec2 vUv;
+    varying vec3 vLocal;
     uniform vec3 uEye;
     uniform vec3 uColor;
     uniform float uAlpha;
     uniform float uFresnel;
     uniform float uHighlight;
     uniform float uEmissive;
+    uniform float uPattern;
     void main() {
       vec3 N = normalize(vNorm);
       vec3 V = normalize(uEye - vWorld);
+      if (dot(N, V) < 0.0) N = -N;
       vec3 L1 = normalize(vec3(1.6, 2.8, 2.6));
       vec3 L2 = normalize(vec3(-2.0, 1.2, -1.6));
       float d1 = max(dot(N, L1), 0.0);
       float d2 = max(dot(N, L2), 0.0) * 0.45;
-      vec3 H = normalize(L1 + V);
-      float spec = pow(max(dot(N, H), 0.0), 32.0) * 0.35;
       float ndv = abs(dot(N, V));
       float rim = pow(1.0 - ndv, 2.2);
+      float specPow = 32.0;
+      float specAmt = 0.34;
+      float shadeK = 0.34 + 0.66 * (d1 + d2);
+      vec3 baseCol = uColor;
 
-      vec3 base = uColor * (0.34 + 0.66 * (d1 + d2)) + vec3(1.0) * spec;
-      base += mix(uColor, vec3(0.75, 0.92, 1.0), 0.55) * rim * uFresnel;
-      base += vec3(0.35, 0.85, 1.0) * uHighlight * (0.35 + rim * 0.85);
-      base += uColor * uEmissive;
+      if (uPattern < 0.5) {
+        // 0: glossy organ surface, very subtle organic mottling
+        float n = sin(vLocal.x * 210.0 + vLocal.y * 120.0) * sin(vLocal.z * 180.0 - vLocal.y * 95.0);
+        baseCol *= 1.0 + 0.035 * n;
+      } else if (uPattern < 1.5) {
+        // 1: striated muscle fibers along length + pale tendon highlights at ends
+        float strand = sin(vUv.y * 94.248 + sin(vUv.x * 24.0) * 2.2 + sin(vUv.y * 37.699) * 1.4);
+        float fine = sin(vUv.y * 219.911 + vUv.x * 42.0);
+        float fib = 0.80 + 0.14 * strand + 0.06 * fine;
+        baseCol = uColor * fib;
+        float endDist = min(vUv.x, 1.0 - vUv.x);
+        float tendon = smoothstep(0.17, 0.02, endDist);
+        baseCol = mix(baseCol, vec3(0.94, 0.87, 0.77), tendon * 0.74);
+        specAmt = 0.18 + tendon * 0.20;
+        specPow = 18.0;
+        shadeK = 0.44 + 0.60 * (d1 + d2);
+      } else if (uPattern < 2.5) {
+        // 2: matte ivory bone
+        float n = sin(vWorld.y * 340.0 + vWorld.x * 190.0) * sin(vWorld.z * 260.0);
+        baseCol = uColor * (0.96 + 0.05 * n);
+        specAmt = 0.10;
+        specPow = 14.0;
+      } else if (uPattern < 3.5) {
+        // 3: brain gyri / sulci
+        float g1 = sin(vLocal.x * 190.0 + sin(vLocal.y * 110.0) * 2.0) * sin(vLocal.y * 160.0 + vLocal.z * 80.0);
+        float g2 = sin(vLocal.z * 210.0 + sin(vLocal.x * 130.0) * 1.8);
+        float ridge = 0.5 + 0.5 * sin((g1 + g2) * 3.4);
+        float sulcus = smoothstep(0.30, 0.62, ridge);
+        baseCol = mix(uColor * 0.50, uColor * 1.14, sulcus);
+        specAmt = 0.28;
+        specPow = 24.0;
+      } else if (uPattern < 4.5) {
+        // 4: frosted glass body shell
+        float f = sin(vWorld.y * 145.0 + sin(vWorld.x * 90.0)) * sin(vWorld.z * 120.0 + vWorld.y * 60.0);
+        baseCol = uColor * (0.93 + 0.07 * f);
+        rim = pow(1.0 - ndv, 1.8);
+      } else if (uPattern < 5.5) {
+        // 5: cerebellum horizontal ridges
+        float rid = sin(vLocal.y * 820.0);
+        baseCol = mix(uColor * 0.58, uColor * 1.10, 0.5 + 0.5 * rid);
+        specAmt = 0.22;
+      } else {
+        // 6: lung surface with subtle fissure lines
+        float n = sin(vLocal.x * 340.0 + vLocal.y * 190.0) * sin(vLocal.z * 300.0 + vLocal.y * 120.0);
+        baseCol *= 1.0 + 0.04 * n;
+        float d1f = abs(vLocal.y - 0.004 + vLocal.z * 0.22 - vLocal.x * 0.10);
+        float d2f = abs(vLocal.y + 0.020 - vLocal.z * 0.22 + vLocal.x * 0.55);
+        float bandA = smoothstep(0.0045, 0.0, d1f);
+        float bandB = smoothstep(0.0045, 0.0, d2f);
+        baseCol *= 1.0 - 0.34 * bandA - 0.30 * bandB;
+      }
+
+      vec3 H = normalize(L1 + V);
+      float spec = pow(max(dot(N, H), 0.0), specPow) * specAmt;
+      vec3 base = baseCol * shadeK + vec3(1.0) * spec;
+      base += mix(baseCol, vec3(0.75, 0.92, 1.0), 0.55) * rim * uFresnel;
+      base += vec3(0.35, 0.85, 1.0) * uHighlight * (0.35 + rim * 0.85 + 0.22);
+      base += baseCol * uEmissive;
 
       float alpha = clamp(uAlpha + rim * uFresnel * 0.38, 0.0, 1.0);
       gl_FragColor = vec4(base, alpha);
@@ -1821,141 +1945,358 @@
     const s = gl.createShader(type);
     gl.shaderSource(s, src);
     gl.compileShader(s);
-    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s) || 'shader compile failed');
     return s;
   }
-  const prog = gl.createProgram();
-  gl.attachShader(prog, compileShader(gl.VERTEX_SHADER, vsSource));
-  gl.attachShader(prog, compileShader(gl.FRAGMENT_SHADER, fsSource));
-  gl.linkProgram(prog);
-  gl.useProgram(prog);
+  let prog;
+  try {
+    prog = gl.createProgram();
+    gl.attachShader(prog, compileShader(gl.VERTEX_SHADER, vsSource));
+    gl.attachShader(prog, compileShader(gl.FRAGMENT_SHADER, fsSource));
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog) || 'program link failed');
+    gl.useProgram(prog);
+  } catch (err) {
+    window.__painMapStatus.error = String(err);
+    const box = document.createElement('div');
+    box.style.cssText = 'position:fixed;inset:0;z-index:999;padding:32px;color:#fff;font-family:sans-serif;text-align:center;background:#0a1017;';
+    box.textContent = '3D 그래픽 셰이더 초기화에 실패했어요: ' + String(err);
+    document.body.appendChild(box);
+    return;
+  }
 
   const loc = {
     aPos: gl.getAttribLocation(prog, 'aPos'),
     aNorm: gl.getAttribLocation(prog, 'aNorm'),
+    aUv: gl.getAttribLocation(prog, 'aUv'),
     uVP: gl.getUniformLocation(prog, 'uVP'),
     uTranslate: gl.getUniformLocation(prog, 'uTranslate'),
     uScale: gl.getUniformLocation(prog, 'uScale'),
+    uOffset: gl.getUniformLocation(prog, 'uOffset'),
+    uRot: gl.getUniformLocation(prog, 'uRot'),
     uEye: gl.getUniformLocation(prog, 'uEye'),
     uColor: gl.getUniformLocation(prog, 'uColor'),
     uAlpha: gl.getUniformLocation(prog, 'uAlpha'),
     uFresnel: gl.getUniformLocation(prog, 'uFresnel'),
     uHighlight: gl.getUniformLocation(prog, 'uHighlight'),
-    uEmissive: gl.getUniformLocation(prog, 'uEmissive')
+    uEmissive: gl.getUniformLocation(prog, 'uEmissive'),
+    uPattern: gl.getUniformLocation(prog, 'uPattern')
   };
 
-  function makeBuffers(positions, normals, indices) {
+  // ---- Geometry utilities: raw geometry { pos, norm, uv, idx } ----
+  function sgnpow(x, e) { return Math.sign(x) * Math.pow(Math.abs(x), e); }
+
+  function uploadG(g) {
     const pBuf = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, pBuf);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(positions), gl.STATIC_DRAW);
-
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(g.pos), gl.STATIC_DRAW);
     const nBuf = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, nBuf);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(normals), gl.STATIC_DRAW);
-
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(g.norm), gl.STATIC_DRAW);
+    const uvBuf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, uvBuf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(g.uv), gl.STATIC_DRAW);
     const iBuf = gl.createBuffer();
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, iBuf);
-    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(indices), gl.STATIC_DRAW);
-
-    return { pBuf, nBuf, iBuf, count: indices.length };
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(g.idx), gl.STATIC_DRAW);
+    return { pBuf, nBuf, uvBuf, iBuf, count: g.idx.length };
   }
 
-  function drawMesh(mesh, translate, scale, color, alpha, fresnel = 0.25, highlight = 0, emissive = 0) {
+  function transformG(g, tr) {
+    const sc = tr.scale || [1, 1, 1];
+    const rot = tr.rot || IDENT3;
+    const off = tr.offset || [0, 0, 0];
+    const pos = [], norm = [];
+    for (let i = 0; i < g.pos.length; i += 3) {
+      const p = M3.apply(rot, [g.pos[i] * sc[0], g.pos[i+1] * sc[1], g.pos[i+2] * sc[2]]);
+      pos.push(p[0] + off[0], p[1] + off[1], p[2] + off[2]);
+      const nv = M3.apply(rot, [g.norm[i] / sc[0], g.norm[i+1] / sc[1], g.norm[i+2] / sc[2]]);
+      const ln = Math.hypot(nv[0], nv[1], nv[2]) || 1;
+      norm.push(nv[0] / ln, nv[1] / ln, nv[2] / ln);
+    }
+    return { pos, norm, uv: g.uv ? g.uv.slice() : [], idx: g.idx.slice() };
+  }
+
+  function mergeG(list) {
+    const pos = [], norm = [], uv = [], idx = [];
+    for (const g of list) {
+      const base = pos.length / 3;
+      for (let i = 0; i < g.pos.length; i++) pos.push(g.pos[i]);
+      for (let i = 0; i < g.norm.length; i++) norm.push(g.norm[i]);
+      if (g.uv && g.uv.length * 3 === g.pos.length * 2) {
+        for (let i = 0; i < g.uv.length; i++) uv.push(g.uv[i]);
+      } else {
+        for (let i = 0; i < g.pos.length / 3; i++) uv.push(0, 0);
+      }
+      for (let i = 0; i < g.idx.length; i++) idx.push(g.idx[i] + base);
+    }
+    return { pos, norm, uv, idx };
+  }
+
+  // Parametric grid surface: fn(u,v) -> [x,y,z], u in [0,1], v in [0,1]
+  function gridG(fn, nu, nv, closedU, flipOutward) {
+    const cols = closedU ? nu : nu + 1;
+    const rows = nv + 1;
+    const P = [];
+    for (let i = 0; i < rows; i++) {
+      const v = i / nv;
+      for (let j = 0; j < cols; j++) P.push(fn(j / nu, v));
+    }
+    let cx = 0, cy = 0, cz = 0;
+    for (const p of P) { cx += p[0]; cy += p[1]; cz += p[2]; }
+    cx /= P.length; cy /= P.length; cz /= P.length;
+
+    const pos = [], norm = [], uv = [], idx = [];
+    for (let i = 0; i < rows; i++) {
+      const v = i / nv;
+      for (let j = 0; j < cols; j++) {
+        const u = j / nu;
+        const v0 = Math.max(0, v - 0.003), v1 = Math.min(1, v + 0.003);
+        let u0 = u - 0.003, u1 = u + 0.003;
+        if (closedU) { u0 = (u0 + 1) % 1; u1 = (u1 + 1) % 1; }
+        else { u0 = Math.max(0, u0); u1 = Math.min(1, u1); }
+        const pa = fn(u1, v), pb = fn(u0, v), pc = fn(u, v1), pd = fn(u, v0);
+        const du = [pa[0] - pb[0], pa[1] - pb[1], pa[2] - pb[2]];
+        const dv = [pc[0] - pd[0], pc[1] - pd[1], pc[2] - pd[2]];
+        let n = [du[1] * dv[2] - du[2] * dv[1], du[2] * dv[0] - du[0] * dv[2], du[0] * dv[1] - du[1] * dv[0]];
+        let l = Math.hypot(n[0], n[1], n[2]);
+        const p = P[i * cols + j];
+        if (l < 1e-11) {
+          n = [p[0] - cx, p[1] - cy, p[2] - cz];
+          l = Math.hypot(n[0], n[1], n[2]) || 1;
+        }
+        n = [n[0] / l, n[1] / l, n[2] / l];
+        if (flipOutward) {
+          const rv = [p[0] - cx, p[1] - cy, p[2] - cz];
+          if (n[0] * rv[0] + n[1] * rv[1] + n[2] * rv[2] < 0) { n[0] = -n[0]; n[1] = -n[1]; n[2] = -n[2]; }
+        }
+        pos.push(p[0], p[1], p[2]);
+        norm.push(n[0], n[1], n[2]);
+        uv.push(u, v);
+      }
+    }
+    for (let i = 0; i < nv; i++) {
+      for (let j = 0; j < nu; j++) {
+        const jn = closedU ? (j + 1) % cols : j + 1;
+        const a = i * cols + j;
+        const b = i * cols + jn;
+        const c = (i + 1) * cols + j;
+        const d = (i + 1) * cols + jn;
+        idx.push(a, c, b, b, c, d);
+      }
+    }
+    return { pos, norm, uv, idx };
+  }
+
+  // Superellipsoid (exp=1 sphere, exp<1 rounded box)
+  function superG(exp = 1, lat = 12, lon = 16) {
+    return gridG((u, v) => {
+      const th = v * Math.PI, ph = u * Math.PI * 2;
+      const st = sgnpow(Math.sin(th), exp), ct = sgnpow(Math.cos(th), exp);
+      return [st * sgnpow(Math.cos(ph), exp), ct, st * sgnpow(Math.sin(ph), exp)];
+    }, lon, lat, true, true);
+  }
+
+  // Lofted surface along axis with per-ring superellipse sections and caps
+  function loftG(axis, rings, seg = 24, capStart = true, capEnd = true) {
+    const n = rings.length;
+    const pos = [], norm = [], uv = [], idx = [];
+    const centerOf = (r) => axis === 'y' ? [r.cx, r.y, r.cz] : (axis === 'x' ? [r.x, r.cy, r.cz] : [r.cx, r.cy, r.z]);
+    const centers = rings.map(centerOf);
+    const ringPos = (ri, ang) => {
+      const r = rings[ri];
+      const e = r.exp || 1;
+      const ca = sgnpow(Math.cos(ang), e), sa = sgnpow(Math.sin(ang), e);
+      if (axis === 'y') return [r.cx + ca * r.rx, r.y, r.cz + sa * r.rz];
+      if (axis === 'x') return [r.x, r.cy + ca * r.ry, r.cz + sa * r.rz];
+      return [r.cx + ca * r.rx, r.cy + sa * r.ry, r.z];
+    };
+    for (let i = 0; i < n; i++) {
+      for (let j = 0; j <= seg; j++) {
+        const ang = (j / seg) * Math.PI * 2;
+        const p = ringPos(i, ang);
+        const pPrev = ringPos(Math.max(0, i - 1), ang);
+        const pNext = ringPos(Math.min(n - 1, i + 1), ang);
+        const pJPrev = ringPos(i, ang - 0.01);
+        const pJNext = ringPos(i, ang + 0.01);
+        const dv = [pNext[0] - pPrev[0], pNext[1] - pPrev[1], pNext[2] - pPrev[2]];
+        const du = [pJNext[0] - pJPrev[0], pJNext[1] - pJPrev[1], pJNext[2] - pJPrev[2]];
+        let nx = du[1] * dv[2] - du[2] * dv[1];
+        let ny = du[2] * dv[0] - du[0] * dv[2];
+        let nz = du[0] * dv[1] - du[1] * dv[0];
+        let l = Math.hypot(nx, ny, nz);
+        const c = centers[i];
+        if (l < 1e-12) {
+          nx = p[0] - c[0]; ny = p[1] - c[1]; nz = p[2] - c[2];
+          l = Math.hypot(nx, ny, nz) || 1;
+        }
+        nx /= l; ny /= l; nz /= l;
+        if (nx * (p[0] - c[0]) + ny * (p[1] - c[1]) + nz * (p[2] - c[2]) < 0) { nx = -nx; ny = -ny; nz = -nz; }
+        pos.push(p[0], p[1], p[2]);
+        norm.push(nx, ny, nz);
+        uv.push(j / seg, i / Math.max(1, n - 1));
+      }
+    }
+    const stride = seg + 1;
+    for (let i = 0; i < n - 1; i++) {
+      for (let j = 0; j < seg; j++) {
+        const a = i * stride + j, b = a + stride;
+        idx.push(a, a + 1, b, b, a + 1, b + 1);
+      }
+    }
+    const capDir = axis === 'y' ? [0, 1, 0] : (axis === 'x' ? [1, 0, 0] : [0, 0, 1]);
+    if (capStart) {
+      const c = centers[0], ci = pos.length / 3;
+      pos.push(c[0], c[1], c[2]); norm.push(-capDir[0], -capDir[1], -capDir[2]); uv.push(0.5, 0);
+      for (let j = 0; j < seg; j++) idx.push(ci, j, j + 1);
+    }
+    if (capEnd) {
+      const c = centers[n - 1], ci = pos.length / 3, base = (n - 1) * stride;
+      pos.push(c[0], c[1], c[2]); norm.push(capDir[0], capDir[1], capDir[2]); uv.push(0.5, 1);
+      for (let j = 0; j < seg; j++) idx.push(ci, base + j + 1, base + j);
+    }
+    return { pos, norm, uv, idx };
+  }
+
+  function catmullVal(p0, p1, p2, p3, t) {
+    const t2 = t * t, t3 = t2 * t;
+    return 0.5 * (2 * p1 + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t2 + (-p0 + 3 * p1 - 3 * p2 + p3) * t3);
+  }
+
+  // Sweep a variable-radius (ellipse-option) tube along a smoothed 3D path
+  function tubeG(points, radii, opts = {}) {
+    const sps = opts.samplesPerSeg || 5;
+    const seg = opts.seg || 12;
+    const flatN = opts.flatNormal || null;
+    const flatK = opts.flatK || 1;
+    const n = points.length;
+    const S = [];
+    for (let i = 0; i < n - 1; i++) {
+      const p0 = points[Math.max(0, i - 1)], p1 = points[i], p2 = points[i + 1], p3 = points[Math.min(n - 1, i + 2)];
+      const r0 = radii[Math.max(0, i - 1)], r1 = radii[i], r2 = radii[i + 1], r3 = radii[Math.min(n - 1, i + 2)];
+      const steps = (i === n - 2) ? sps + 1 : sps;
+      for (let s = 0; s < steps; s++) {
+        const t = s / sps;
+        S.push({
+          p: [catmullVal(p0[0], p1[0], p2[0], p3[0], t), catmullVal(p0[1], p1[1], p2[1], p3[1], t), catmullVal(p0[2], p1[2], p2[2], p3[2], t)],
+          r: Math.max(0.0004, catmullVal(r0, r1, r2, r3, t)),
+          u: (i + t) / (n - 1)
+        });
+      }
+    }
+    const M = S.length;
+    for (let i = 0; i < M; i++) {
+      const s = S[i];
+      if (opts.haustra) {
+        s.r *= 0.80 + 0.26 * Math.pow(Math.abs(Math.sin(Math.PI * s.u * opts.haustra)), 0.55);
+      }
+      if (opts.bumpy) s.r *= 1 + opts.bumpy * Math.sin(s.u * Math.PI * 2 * (opts.bumpFreq || 8));
+      if (opts.rings) s.r *= 1 + (opts.ringAmp || 0.06) * Math.sin(s.u * Math.PI * 2 * opts.rings);
+    }
+    const frames = [];
+    for (let i = 0; i < M; i++) {
+      const a = S[Math.max(0, i - 1)].p, b = S[Math.min(M - 1, i + 1)].p;
+      let T = [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
+      let l = Math.hypot(T[0], T[1], T[2]) || 1;
+      T = [T[0] / l, T[1] / l, T[2] / l];
+      let N1;
+      if (flatN) {
+        const d = flatN[0] * T[0] + flatN[1] * T[1] + flatN[2] * T[2];
+        N1 = [flatN[0] - T[0] * d, flatN[1] - T[1] * d, flatN[2] - T[2] * d];
+        let ln = Math.hypot(N1[0], N1[1], N1[2]);
+        if (ln < 1e-5) N1 = [1, 0, 0]; else N1 = [N1[0] / ln, N1[1] / ln, N1[2] / ln];
+      } else {
+        const prev = i > 0 ? frames[i - 1].N1 : null;
+        const ref = prev || (Math.abs(T[0]) < 0.85 ? [1, 0, 0] : [0, 1, 0]);
+        const d = ref[0] * T[0] + ref[1] * T[1] + ref[2] * T[2];
+        N1 = [ref[0] - T[0] * d, ref[1] - T[1] * d, ref[2] - T[2] * d];
+        let ln = Math.hypot(N1[0], N1[1], N1[2]);
+        if (ln < 1e-5) { N1 = Math.abs(T[1]) < 0.85 ? [0, 1, 0] : [1, 0, 0]; }
+        else { N1 = [N1[0] / ln, N1[1] / ln, N1[2] / ln]; }
+      }
+      const N2 = [T[1] * N1[2] - T[2] * N1[1], T[2] * N1[0] - T[0] * N1[2], T[0] * N1[1] - T[1] * N1[0]];
+      frames.push({ T, N1, N2 });
+    }
+    const k1 = flatN ? flatK : 1;
+    const pos = [], norm = [], uv = [], idx = [];
+    for (let i = 0; i < M; i++) {
+      const s = S[i], f = frames[i], r = s.r;
+      for (let j = 0; j <= seg; j++) {
+        const ang = (j / seg) * Math.PI * 2;
+        const ca = Math.cos(ang), sa = Math.sin(ang);
+        pos.push(
+          s.p[0] + f.N1[0] * ca * r * k1 + f.N2[0] * sa * r,
+          s.p[1] + f.N1[1] * ca * r * k1 + f.N2[1] * sa * r,
+          s.p[2] + f.N1[2] * ca * r * k1 + f.N2[2] * sa * r
+        );
+        let nx = f.N1[0] * ca / k1 + f.N2[0] * sa;
+        let ny = f.N1[1] * ca / k1 + f.N2[1] * sa;
+        let nz = f.N1[2] * ca / k1 + f.N2[2] * sa;
+        const ln = Math.hypot(nx, ny, nz) || 1;
+        norm.push(nx / ln, ny / ln, nz / ln);
+        uv.push(s.u, j / seg);
+      }
+    }
+    const stride = seg + 1;
+    for (let i = 0; i < M - 1; i++) {
+      for (let j = 0; j < seg; j++) {
+        const a = i * stride + j, b = a + stride;
+        idx.push(a, a + 1, b, b, a + 1, b + 1);
+      }
+    }
+    if (opts.capStart !== false) {
+      const s = S[0], f = frames[0], ci = pos.length / 3;
+      pos.push(s.p[0], s.p[1], s.p[2]); norm.push(-f.T[0], -f.T[1], -f.T[2]); uv.push(0, 0);
+      for (let j = 0; j < seg; j++) idx.push(ci, j, j + 1);
+    }
+    if (opts.capEnd !== false) {
+      const s = S[M - 1], f = frames[M - 1], ci = pos.length / 3, base = (M - 1) * stride;
+      pos.push(s.p[0], s.p[1], s.p[2]); norm.push(f.T[0], f.T[1], f.T[2]); uv.push(0, 1);
+      for (let j = 0; j < seg; j++) idx.push(ci, base + j + 1, base + j);
+    }
+    return { pos, norm, uv, idx };
+  }
+
+  // ---- Draw call ----
+  function drawMesh(mesh, translate, scale, color, alpha, fresnel = 0.25, highlight = 0, emissive = 0, opts) {
+    opts = opts || {};
     gl.bindBuffer(gl.ARRAY_BUFFER, mesh.pBuf);
     gl.enableVertexAttribArray(loc.aPos);
     gl.vertexAttribPointer(loc.aPos, 3, gl.FLOAT, false, 0, 0);
-
     gl.bindBuffer(gl.ARRAY_BUFFER, mesh.nBuf);
     gl.enableVertexAttribArray(loc.aNorm);
     gl.vertexAttribPointer(loc.aNorm, 3, gl.FLOAT, false, 0, 0);
-
+    gl.bindBuffer(gl.ARRAY_BUFFER, mesh.uvBuf);
+    gl.enableVertexAttribArray(loc.aUv);
+    gl.vertexAttribPointer(loc.aUv, 2, gl.FLOAT, false, 0, 0);
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, mesh.iBuf);
     gl.uniform3fv(loc.uTranslate, translate);
     gl.uniform3fv(loc.uScale, scale);
+    gl.uniform3fv(loc.uOffset, opts.offset || ZERO3);
+    gl.uniformMatrix3fv(loc.uRot, false, opts.rot || IDENT3);
     gl.uniform3fv(loc.uColor, color);
     gl.uniform1f(loc.uAlpha, alpha);
     gl.uniform1f(loc.uFresnel, fresnel);
     gl.uniform1f(loc.uHighlight, highlight);
     gl.uniform1f(loc.uEmissive, emissive);
+    gl.uniform1f(loc.uPattern, opts.pattern || 0);
     gl.drawElements(gl.TRIANGLES, mesh.count, gl.UNSIGNED_SHORT, 0);
   }
 
-  // Build unit sphere mesh
-  function createSphere(lat = 20, lon = 28) {
-    const pos = [], norm = [], idx = [];
-    for (let i = 0; i <= lat; i++) {
-      const th = i * Math.PI / lat;
-      const st = Math.sin(th), ct = Math.cos(th);
-      for (let j = 0; j <= lon; j++) {
-        const ph = j * 2 * Math.PI / lon;
-        const x = st * Math.cos(ph), y = ct, z = st * Math.sin(ph);
-        pos.push(x, y, z);
-        norm.push(x, y, z);
-      }
-    }
-    for (let i = 0; i < lat; i++) {
-      for (let j = 0; j < lon; j++) {
-        const a = i * (lon + 1) + j;
-        const b = a + lon + 1;
-        idx.push(a, b, a + 1, b, b + 1, a + 1);
-      }
-    }
-    return makeBuffers(pos, norm, idx);
+  // ---- Body shells (skin surface) ----
+  function swapUvG(g) {
+    const uv = new Array(g.uv.length);
+    for (let i = 0; i < g.uv.length; i += 2) { uv[i] = g.uv[i + 1]; uv[i + 1] = g.uv[i]; }
+    return { pos: g.pos, norm: g.norm, uv: uv, idx: g.idx };
   }
+  const sphereRaw = superG(1, 18, 22);
+  const boxRaw = superG(0.62, 10, 12);
+  const sphereMesh = uploadG(sphereRaw);
+  const boxMesh = uploadG(boxRaw);
+  // Muscle belly blocks: UV swapped so "length" (tendon ends) runs pole-to-pole
+  const muscleBoxMesh = uploadG(swapUvG(superG(0.62, 10, 12)));
 
-  // Build lofted organic tube from rings: [{y, cx, cz, rx, rz}]
-  function createLoft(rings, seg = 28, capBottom = true, capTop = true) {
-    const pos = [], norm = [], idx = [];
-    const ringCount = rings.length;
-    for (let i = 0; i < ringCount; i++) {
-      const r = rings[i];
-      const prev = rings[Math.max(0, i - 1)];
-      const next = rings[Math.min(ringCount - 1, i + 1)];
-      const drx = (next.rx - prev.rx) / ((next.y - prev.y) || 0.001);
-      const drz = (next.rz - prev.rz) / ((next.y - prev.y) || 0.001);
-      for (let j = 0; j <= seg; j++) {
-        const ang = (j / seg) * Math.PI * 2;
-        const ca = Math.cos(ang), sa = Math.sin(ang);
-        const x = r.cx + ca * r.rx;
-        const z = r.cz + sa * r.rz;
-        pos.push(x, r.y, z);
-        let nx = ca / (r.rx || 1);
-        let nz = sa / (r.rz || 1);
-        let ny = -(drx * ca * ca + drz * sa * sa) * 0.65;
-        const l = Math.hypot(nx, ny, nz) || 1;
-        norm.push(nx/l, ny/l, nz/l);
-      }
-    }
-    const stride = seg + 1;
-    for (let i = 0; i < ringCount - 1; i++) {
-      for (let j = 0; j < seg; j++) {
-        const a = i * stride + j;
-        const b = a + stride;
-        idx.push(a, a + 1, b, b, a + 1, b + 1);
-      }
-    }
-    if (capBottom) {
-      const cIdx = pos.length / 3;
-      const b0 = rings[0];
-      pos.push(b0.cx, b0.y, b0.cz);
-      norm.push(0, -1, 0);
-      for (let j = 0; j < seg; j++) idx.push(cIdx, j, j + 1);
-    }
-    if (capTop) {
-      const cIdx = pos.length / 3;
-      const t0 = rings[ringCount - 1];
-      const base = (ringCount - 1) * stride;
-      pos.push(t0.cx, t0.y, t0.cz);
-      norm.push(0, 1, 0);
-      for (let j = 0; j < seg; j++) idx.push(cIdx, base + j + 1, base + j);
-    }
-    return makeBuffers(pos, norm, idx);
-  }
-
-  // Build sculpted human body parts
-  const sphereMesh = createSphere(20, 26);
-
-  const torsoMesh = createLoft([
+  const torsoMesh = uploadG(loftG('y', [
     { y: 0.72, cx: 0, cz: 0.000, rx: 0.055, rz: 0.068 },
     { y: 0.76, cx: 0, cz: 0.004, rx: 0.132, rz: 0.098 },
     { y: 0.84, cx: 0, cz: 0.006, rx: 0.156, rz: 0.106 },
@@ -1968,9 +2309,9 @@
     { y: 1.42, cx: 0, cz: 0.000, rx: 0.088, rz: 0.066 },
     { y: 1.48, cx: 0, cz: 0.004, rx: 0.056, rz: 0.054 },
     { y: 1.52, cx: 0, cz: 0.006, rx: 0.052, rz: 0.052 }
-  ], 34);
+  ], 34));
 
-  const headMesh = createLoft([
+  const headMesh = uploadG(loftG('y', [
     { y: 1.50, cx: 0, cz: 0.016, rx: 0.036, rz: 0.044 },
     { y: 1.53, cx: 0, cz: 0.014, rx: 0.058, rz: 0.072 },
     { y: 1.58, cx: 0, cz: 0.008, rx: 0.076, rz: 0.090 },
@@ -1978,10 +2319,10 @@
     { y: 1.69, cx: 0, cz: -0.004, rx: 0.078, rz: 0.092 },
     { y: 1.73, cx: 0, cz: -0.006, rx: 0.054, rz: 0.064 },
     { y: 1.755, cx: 0, cz: -0.006, rx: 0.018, rz: 0.020 }
-  ], 28);
+  ], 28));
 
   function makeArm(sign) {
-    return createLoft([
+    return uploadG(loftG('y', [
       { y: 0.72, cx: sign * 0.258, cz: 0.028, rx: 0.020, rz: 0.034 },
       { y: 0.80, cx: sign * 0.252, cz: 0.024, rx: 0.025, rz: 0.030 },
       { y: 0.90, cx: sign * 0.244, cz: 0.016, rx: 0.030, rz: 0.032 },
@@ -1990,13 +2331,13 @@
       { y: 1.24, cx: sign * 0.214, cz: -0.004, rx: 0.044, rz: 0.046 },
       { y: 1.34, cx: sign * 0.194, cz: 0.002, rx: 0.050, rz: 0.052 },
       { y: 1.39, cx: sign * 0.165, cz: 0.004, rx: 0.038, rz: 0.042 }
-    ], 18);
+    ], 18));
   }
   const armR = makeArm(-1);
   const armL = makeArm(1);
 
   function makeLeg(sign) {
-    return createLoft([
+    return uploadG(loftG('y', [
       { y: 0.01, cx: sign * 0.092, cz: 0.046, rx: 0.040, rz: 0.088 },
       { y: 0.05, cx: sign * 0.092, cz: 0.026, rx: 0.038, rz: 0.064 },
       { y: 0.11, cx: sign * 0.092, cz: 0.000, rx: 0.035, rz: 0.038 },
@@ -2006,30 +2347,1143 @@
       { y: 0.56, cx: sign * 0.086, cz: 0.006, rx: 0.064, rz: 0.066 },
       { y: 0.68, cx: sign * 0.082, cz: 0.004, rx: 0.076, rz: 0.078 },
       { y: 0.78, cx: sign * 0.078, cz: 0.002, rx: 0.076, rz: 0.082 }
-    ], 22);
+    ], 22));
   }
   const legR = makeLeg(-1);
   const legL = makeLeg(1);
 
-  // Build floor pedestal ring
-  const floorRing = createLoft([
+  const floorRing = uploadG(loftG('y', [
     { y: -0.01, cx: 0, cz: 0, rx: 0.36, rz: 0.36 },
     { y: 0.002, cx: 0, cz: 0, rx: 0.36, rz: 0.36 }
-  ], 48);
-
-  // Spine vertebrae positions for realistic internal visual cue
-  const spineNodes = [];
-  for (let i = 0; i < 16; i++) {
-    const t = i / 15;
-    const y = 0.84 + t * 0.64;
-    const zCurve = -0.056 - Math.sin(t * Math.PI) * 0.018 + (t > 0.75 ? (t - 0.75) * 0.14 : 0);
-    spineNodes.push([0, y, zCurve]);
-  }
+  ], 48));
 
   /* =====================================================================
-     3. CAMERA, STATE & INTERACTION
+     2b. SKELETAL DEPTH REFERENCE (ribcage · sternum · clavicles · spine · pelvis)
   ===================================================================== */
+  const skeleton = (() => {
+    // Spine: segmented vertebrae with dorsal spinous processes
+    const spineParts = [];
+    const spineSegs = [];
+    for (let i = 0; i < 24; i++) {
+      const t = i / 23;
+      const y = 0.84 + t * 0.64;
+      const zCurve = -0.056 - Math.sin(t * Math.PI) * 0.018 + (t > 0.75 ? (t - 0.75) * 0.14 : 0);
+      spineSegs.push([y, zCurve]);
+      // vertebral body
+      spineParts.push(transformG(boxRaw, { scale: [0.021, 0.0125, 0.017], offset: [0, y, zCurve + 0.004] }));
+      // spinous process pointing back & slightly down
+      spineParts.push(transformG(boxRaw, { scale: [0.0075, 0.018, 0.014], rot: M3.rotX(-0.55), offset: [0, y - 0.004, zCurve - 0.021] }));
+    }
+    const spineG = mergeG(spineParts);
 
+    // Ribcage: 12 pairs of ribs curving from spine around to the sternum / costal margin
+    const ribParts = [];
+    const ribW = [0.112, 0.126, 0.136, 0.145, 0.152, 0.156, 0.158, 0.156, 0.150, 0.142, 0.130, 0.118];
+    for (let i = 0; i < 12; i++) {
+      const y0 = 1.325 - i * 0.0215;
+      const w = ribW[i];
+      const drop = 0.010 + i * 0.004;
+      for (const s of [-1, 1]) {
+        let pts, radii;
+        if (i <= 6) {
+          pts = [
+            [s * 0.016, y0 + 0.002, -0.050],
+            [s * 0.070, y0 + 0.006, -0.058],
+            [s * w, y0, -0.012],
+            [s * w * 0.80, y0 - 0.014 - drop * 0.4, 0.045],
+            [s * 0.092, y0 - 0.026 - drop * 0.7, 0.080],
+            [s * 0.020, y0 - 0.034 - drop, 0.094]
+          ];
+          radii = [0.0062, 0.0065, 0.0068, 0.0066, 0.0062, 0.0058];
+        } else if (i <= 9) {
+          pts = [
+            [s * 0.016, y0 + 0.002, -0.048],
+            [s * 0.068, y0 + 0.006, -0.056],
+            [s * w, y0, -0.010],
+            [s * w * 0.82, y0 - 0.014 - drop * 0.4, 0.040],
+            [s * 0.060, y0 - 0.028 - drop * 0.7, 0.072]
+          ];
+          radii = [0.0060, 0.0062, 0.0065, 0.0062, 0.0056];
+        } else {
+          // floating ribs (11, 12)
+          pts = [
+            [s * 0.016, y0 + 0.002, -0.046],
+            [s * 0.060, y0 + 0.004, -0.052],
+            [s * w * 0.92, y0 - 0.002, -0.016],
+            [s * w * 0.72, y0 - 0.016, 0.018]
+          ];
+          radii = [0.0056, 0.0058, 0.0056, 0.0048];
+        }
+        ribParts.push(tubeG(pts, radii, { samplesPerSeg: 4, seg: 7 }));
+      }
+    }
+    const ribsG = mergeG(ribParts);
+
+    // Sternum + clavicles + pelvic iliac wings + sacrum
+    const pelvisParts = [];
+    pelvisParts.push(transformG(boxRaw, { scale: [0.017, 0.098, 0.009], offset: [0, 1.245, 0.098] })); // sternum
+    for (const s of [-1, 1]) {
+      pelvisParts.push(tubeG([
+        [s * 0.014, 1.355, 0.092],
+        [s * 0.055, 1.365, 0.082],
+        [s * 0.110, 1.365, 0.050],
+        [s * 0.158, 1.360, 0.014]
+      ], [0.0072, 0.0078, 0.0075, 0.0070], { samplesPerSeg: 4, seg: 8 }));
+      // iliac wing plate flaring up & outward
+      const wingRot = M3.mul(M3.rotY(s * 0.50), M3.rotZ(-s * 0.42));
+      pelvisParts.push(transformG(boxRaw, { scale: [0.014, 0.058, 0.050], rot: wingRot, offset: [s * 0.108, 0.815, 0.000] }));
+      // ischium / lower ramus curve
+      pelvisParts.push(tubeG([
+        [s * 0.095, 0.775, -0.010],
+        [s * 0.062, 0.766, 0.020],
+        [s * 0.020, 0.776, 0.050]
+      ], [0.011, 0.010, 0.009], { samplesPerSeg: 3, seg: 7 }));
+    }
+    pelvisParts.push(transformG(boxRaw, { scale: [0.027, 0.046, 0.010], offset: [0, 0.798, -0.072] })); // sacrum
+    const pelvisG = mergeG(pelvisParts);
+
+    return {
+      spine: uploadG(spineG),
+      ribs: uploadG(ribsG),
+      pelvis: uploadG(pelvisG),
+      spineSegs
+    };
+  })();
+
+
+  /* =====================================================================
+     3. DETAILED PROCEDURAL 3D ORGANS (compound meshes, local to organ.pos)
+  ===================================================================== */
+  // Update a few organ pivots to match the new sculpted anatomy & add the trachea/bronchi organ
+  {
+    const setOrg = (id, patch) => { const o = INTERNAL_ORGANS.find(x => x.id === id); if (o) Object.assign(o, patch); };
+    setOrg('large_intestine', { pos: [0, 0.965, 0.030], scale: [0.105, 0.115, 0.040], shape: 'compound' });
+    setOrg('small_intestine', { pos: [0, 0.965, 0.044], scale: [0.058, 0.056, 0.026], shape: 'compound' });
+    setOrg('appendix', { pos: [-0.070, 0.885, 0.034], scale: [0.030, 0.034, 0.026], shape: 'compound' });
+    INTERNAL_ORGANS.push({
+      id: 'trachea',
+      name: '기관 · 기관지 (목~가슴 중앙)',
+      short: '기관지',
+      side: '중앙',
+      depthLabel: '속 · 목/흉부 중앙',
+      depthOrder: 0.22,
+      color: [0.88, 0.70, 0.66],
+      pos: [0, 1.35, 0.012],
+      scale: [0.03, 0.12, 0.02],
+      shape: 'compound',
+      summary: '아래턱 아래 목에서 가슴 중앙으로 내려와 좌우 폐로 갈라지는 숨길(기관·기관지) 부위입니다.',
+      causes: [
+        { title: '급성 기관지염·감기', desc: '기침이 2~3주 이어지고 가슴 중앙이 답답하며 가래가 나와요.' },
+        { title: '천식·알레르기 기관지 자극', desc: '찬 공기나 먼지 후 쌕쌕거림과 마른기침이 반복됩니다.' },
+        { title: '역류성 인후 자극·이물감', desc: '누웠을 때 기침이 심해지고 목 아래가 따갑게 느껴질 수 있어요.' }
+      ],
+      actions: [
+        '미지근한 물을 자주 마시고 실내 습도를 45~55%로 유지하기',
+        '연기·찬 공기·향수 자극을 피하고 마스크나 목도리로 보호하기',
+        '기침이 3주 이상 이어지거나 숨이 찰 때는 흉부 X-ray 진료 보기'
+      ],
+      depts: ['호흡기내과', '이비인후과', '내과'],
+      redFlags: [
+        '숨이 차서 말을 잇기 힘들거나 입술이 파래지는 경우',
+        '피 섞인 가래나 갑작스러운 숨 막힘(이물질 의심)이 있는 경우'
+      ]
+    });
+  }
+
+  const ORGAN_MESH = {};
+  {
+    const bake = (g) => uploadG(g);
+    const parts = {};
+
+    /* ---------------- Brain: hemispheres + gyri, cerebellum, brainstem ---------------- */
+    parts.brain = [
+      { mesh: sphereMesh, offset: [0.034, 0.006, 0.000], scale: [0.034, 0.058, 0.070], rot: M3.rotZ(-0.05), pattern: 3 },
+      { mesh: sphereMesh, offset: [-0.034, 0.006, 0.000], scale: [0.034, 0.058, 0.070], rot: M3.rotZ(0.05), pattern: 3 },
+      { mesh: sphereMesh, offset: [0.030, -0.014, 0.040], scale: [0.028, 0.040, 0.036], rot: M3.rotX(-0.15), pattern: 3 },
+      { mesh: sphereMesh, offset: [-0.030, -0.014, 0.040], scale: [0.028, 0.040, 0.036], rot: M3.rotX(-0.15), pattern: 3 },
+      { mesh: sphereMesh, offset: [0.019, -0.046, -0.056], scale: [0.025, 0.021, 0.027], pattern: 5 },
+      { mesh: sphereMesh, offset: [-0.019, -0.046, -0.056], scale: [0.025, 0.021, 0.027], pattern: 5 },
+      { mesh: bake(tubeG([[0, -0.018, -0.010], [0, -0.052, -0.018], [0, -0.092, -0.020]], [0.013, 0.011, 0.009], { samplesPerSeg: 3, seg: 10 })), offset: [0, 0, 0], scale: [1, 1, 1], pattern: 0 }
+    ];
+    ORGAN_MESH.brain = {
+      parts: parts.brain,
+      pick: [
+        { offset: [0.033, 0.006, 0.005], scale: [0.042, 0.064, 0.078] },
+        { offset: [-0.033, 0.006, 0.005], scale: [0.042, 0.064, 0.078] },
+        { offset: [0, -0.046, -0.055], scale: [0.038, 0.026, 0.030] },
+        { offset: [0, -0.06, -0.02], scale: [0.016, 0.05, 0.016] }
+      ]
+    };
+
+    /* ---------------- Thyroid ---------------- */
+    ORGAN_MESH.thyroid = {
+      parts: [
+        { mesh: sphereMesh, offset: [0.014, 0, 0], scale: [0.010, 0.019, 0.013], pattern: 0 },
+        { mesh: sphereMesh, offset: [-0.014, 0, 0], scale: [0.010, 0.019, 0.013], pattern: 0 },
+        { mesh: bake(tubeG([[-0.012, -0.002, 0.002], [0, -0.004, 0.004], [0.012, -0.002, 0.002]], [0.0045, 0.005, 0.0045], { samplesPerSeg: 3, seg: 8 })), offset: [0, 0, 0], scale: [1, 1, 1], pattern: 0 }
+      ],
+      pick: [{ offset: [0, 0, 0], scale: [0.026, 0.020, 0.015] }]
+    };
+
+    /* ---------------- Trachea + main bronchi (ringed windpipe) ---------------- */
+    ORGAN_MESH.trachea = {
+      parts: [
+        { mesh: bake(tubeG([
+            [0, 0.148, -0.026], [0, 0.120, -0.018], [0, 0.085, -0.006], [0, 0.045, 0.002],
+            [0, 0.005, 0.000], [0, -0.035, -0.004], [0, -0.055, -0.006]
+          ], [0.0105, 0.0105, 0.0105, 0.0105, 0.0105, 0.0100, 0.0100], { samplesPerSeg: 4, seg: 14, rings: 16, ringAmp: 0.075 })), offset: [0, 0, 0], scale: [1, 1, 1], pattern: 0 },
+        { mesh: bake(tubeG([
+            [0, -0.055, -0.006], [-0.030, -0.072, -0.008], [-0.058, -0.090, -0.010], [-0.075, -0.100, -0.008]
+          ], [0.0090, 0.0080, 0.0070, 0.0060], { samplesPerSeg: 4, seg: 12, rings: 8, ringAmp: 0.05 })), offset: [0, 0, 0], scale: [1, 1, 1], pattern: 0 },
+        { mesh: bake(tubeG([
+            [0, -0.055, -0.006], [0.032, -0.070, -0.008], [0.060, -0.082, -0.008], [0.080, -0.090, -0.006]
+          ], [0.0090, 0.0080, 0.0070, 0.0060], { samplesPerSeg: 4, seg: 12, rings: 8, ringAmp: 0.05 })), offset: [0, 0, 0], scale: [1, 1, 1], pattern: 0 }
+      ],
+      pick: [
+        { offset: [0, 0.045, -0.006], scale: [0.020, 0.115, 0.022] },
+        { offset: [-0.040, -0.080, -0.008], scale: [0.045, 0.032, 0.022] },
+        { offset: [0.042, -0.076, -0.008], scale: [0.045, 0.030, 0.022] }
+      ]
+    };
+
+    /* ---------------- Heart: tilted conical silhouette, atria, aortic arch + 3 branches, SVC ---------------- */
+    parts.heart = [
+      { mesh: bake(tubeG([
+          [-0.006, 0.034, 0.002], [0.003, 0.018, 0.012], [0.012, -0.006, 0.016],
+          [0.022, -0.026, 0.018], [0.030, -0.044, 0.016], [0.034, -0.058, 0.012]
+        ], [0.035, 0.042, 0.045, 0.034, 0.019, 0.006], { samplesPerSeg: 4, seg: 20 })), offset: [0, 0, 0], scale: [1, 1, 1], pattern: 0 },
+      { mesh: sphereMesh, offset: [-0.026, 0.024, 0.004], scale: [0.020, 0.022, 0.024], pattern: 0, color: [0.86, 0.20, 0.26] },
+      { mesh: sphereMesh, offset: [0.024, 0.026, -0.004], scale: [0.018, 0.018, 0.020], pattern: 0, color: [0.86, 0.20, 0.26] },
+      // aortic arch sweeping up, back and down behind the heart
+      { mesh: bake(tubeG([
+          [-0.002, 0.030, 0.010], [-0.002, 0.052, 0.008], [0.006, 0.070, 0.000], [0.022, 0.072, -0.014],
+          [0.032, 0.056, -0.026], [0.030, 0.024, -0.030], [0.022, -0.012, -0.028]
+        ], [0.012, 0.012, 0.012, 0.011, 0.011, 0.010, 0.009], { samplesPerSeg: 4, seg: 12 })), offset: [0, 0, 0], scale: [1, 1, 1], pattern: 0, color: [0.84, 0.22, 0.27] },
+      // three arch branches
+      { mesh: bake(tubeG([[0.000, 0.062, 0.004], [-0.006, 0.082, 0.006], [-0.010, 0.096, 0.004]], [0.0052, 0.0046, 0.0038], { samplesPerSeg: 3, seg: 8 })), offset: [0, 0, 0], scale: [1, 1, 1], pattern: 0, color: [0.84, 0.22, 0.27] },
+      { mesh: bake(tubeG([[0.012, 0.072, -0.004], [0.014, 0.092, -0.004], [0.015, 0.104, -0.004]], [0.0050, 0.0044, 0.0036], { samplesPerSeg: 3, seg: 8 })), offset: [0, 0, 0], scale: [1, 1, 1], pattern: 0, color: [0.84, 0.22, 0.27] },
+      { mesh: bake(tubeG([[0.020, 0.070, -0.010], [0.026, 0.090, -0.014], [0.030, 0.102, -0.016]], [0.0050, 0.0044, 0.0036], { samplesPerSeg: 3, seg: 8 })), offset: [0, 0, 0], scale: [1, 1, 1], pattern: 0, color: [0.84, 0.22, 0.27] },
+      // superior vena cava
+      { mesh: bake(tubeG([[-0.022, 0.086, 0.004], [-0.022, 0.058, 0.006], [-0.020, 0.026, 0.008]], [0.0080, 0.0085, 0.0090], { samplesPerSeg: 3, seg: 10 })), offset: [0, 0, 0], scale: [1, 1, 1], pattern: 0, color: [0.55, 0.32, 0.50] }
+    ];
+    ORGAN_MESH.heart = {
+      parts: parts.heart,
+      pick: [
+        { offset: [0.006, -0.010, 0.010], scale: [0.044, 0.048, 0.042] },
+        { offset: [0, 0.028, 0.000], scale: [0.032, 0.020, 0.032] },
+        { offset: [0.016, 0.062, -0.012], scale: [0.034, 0.022, 0.030] },
+        { offset: [-0.022, 0.052, 0.006], scale: [0.013, 0.034, 0.014] }
+      ]
+    };
+
+    /* ---------------- Lungs: tapered curved dome-cones, flat medial face, fissure hints, cardiac notch ---------------- */
+    const buildLung = (medialSign, rx, ry, rz, notch) => gridG((u, v) => {
+      const vv = Math.min(1, Math.max(0, v));
+      const vEq = 0.94;
+      let f, y;
+      if (vv <= vEq) {
+        const q = vv / vEq;
+        f = Math.pow(Math.sin(Math.PI * 0.5 * q), 0.72) * (0.55 + 0.45 * q);
+        y = 1 - 2 * vv;
+      } else {
+        const q = (vv - vEq) / (1 - vEq);
+        f = Math.sqrt(Math.max(0, 1 - q * q));
+        y = 1 - 2 * vEq + 0.14 * q; // concave base dome (diaphragm)
+      }
+      const ph = u * Math.PI * 2;
+      let x = f * Math.cos(ph);
+      let z = f * Math.sin(ph);
+      const m = medialSign * x;
+      if (m > 0) {
+        let med = m * 0.55;
+        if (notch) {
+          const ny = (y + 0.30) / 0.42;
+          const nz = (z - 0.28) / 0.62;
+          const bite = Math.exp(-ny * ny) * Math.exp(-nz * nz);
+          med *= (1.0 - 0.74 * bite);
+        }
+        x = medialSign * med;
+      }
+      return [x * rx, y * ry + 0.006, z * rz];
+    }, 26, 20, true, true);
+
+    const lungRG = buildLung(1, 0.058, 0.093, 0.062, false);
+    const lungLG = buildLung(-1, 0.054, 0.090, 0.058, true);
+    ORGAN_MESH.lung_r = {
+      parts: [{ mesh: bake(lungRG), offset: [0, 0, 0], scale: [1, 1, 1], pattern: 6 }],
+      pick: [{ offset: [-0.002, 0.000, 0.005], scale: [0.058, 0.098, 0.064] }]
+    };
+    ORGAN_MESH.lung_l = {
+      parts: [{ mesh: bake(lungLG), offset: [0, 0, 0], scale: [1, 1, 1], pattern: 6 }],
+      pick: [{ offset: [0.002, 0.000, 0.004], scale: [0.054, 0.095, 0.060] }]
+    };
+
+    /* ---------------- Liver: bulky right lobe tapering into thin left lobe + falciform ligament ---------------- */
+    parts.liver = [
+      { mesh: bake(loftG('x', [
+          { x: -0.070, cy: -0.002, cz: 0.000, ry: 0.012, rz: 0.014, exp: 1.00 },
+          { x: -0.058, cy: 0.004, cz: 0.004, ry: 0.036, rz: 0.040, exp: 0.78 },
+          { x: -0.038, cy: 0.008, cz: 0.008, ry: 0.048, rz: 0.050, exp: 0.72 },
+          { x: -0.005, cy: 0.008, cz: 0.010, ry: 0.045, rz: 0.048, exp: 0.72 },
+          { x: 0.028, cy: 0.004, cz: 0.010, ry: 0.036, rz: 0.042, exp: 0.74 },
+          { x: 0.058, cy: -0.002, cz: 0.008, ry: 0.026, rz: 0.034, exp: 0.78 },
+          { x: 0.086, cy: -0.008, cz: 0.006, ry: 0.016, rz: 0.022, exp: 0.85 },
+          { x: 0.108, cy: -0.012, cz: 0.004, ry: 0.007, rz: 0.010, exp: 0.95 },
+          { x: 0.118, cy: -0.014, cz: 0.003, ry: 0.002, rz: 0.003, exp: 1.00 }
+        ], 26)), offset: [0, 0, 0], scale: [1, 1, 1], pattern: 0 },
+      { mesh: bake(tubeG([
+          [0.020, 0.050, 0.022], [0.022, 0.020, 0.050], [0.024, -0.015, 0.048], [0.022, -0.036, 0.020]
+        ], [0.0030, 0.0038, 0.0038, 0.0030], { samplesPerSeg: 3, seg: 8 })), offset: [0, 0, 0], scale: [1, 1, 1], pattern: 2, color: [0.94, 0.85, 0.76] }
+    ];
+    ORGAN_MESH.liver = {
+      parts: parts.liver,
+      pick: [
+        { offset: [-0.024, 0.004, 0.006], scale: [0.062, 0.046, 0.050] },
+        { offset: [0.045, -0.004, 0.006], scale: [0.048, 0.028, 0.034] }
+      ]
+    };
+
+    /* ---------------- Gallbladder: glossy emerald pear sac + cystic duct ---------------- */
+    ORGAN_MESH.gallbladder = {
+      parts: [
+        { mesh: bake(tubeG([
+            [-0.010, 0.012, -0.004], [-0.004, 0.004, 0.000], [0.004, -0.008, 0.006],
+            [0.012, -0.018, 0.010], [0.017, -0.024, 0.012]
+          ], [0.0030, 0.0080, 0.0130, 0.0140, 0.0040], { samplesPerSeg: 4, seg: 14 })), offset: [0, 0, 0], scale: [1, 1, 1], pattern: 0, fresnel: 0.45 },
+        { mesh: bake(tubeG([
+            [-0.010, 0.012, -0.004], [-0.020, 0.018, -0.004], [-0.032, 0.020, 0.000]
+          ], [0.0030, 0.0025, 0.0020], { samplesPerSeg: 3, seg: 8 })), offset: [0, 0, 0], scale: [1, 1, 1], pattern: 0, color: [0.50, 0.72, 0.50] }
+      ],
+      pick: [{ offset: [0.002, -0.006, 0.004], scale: [0.022, 0.024, 0.020] }]
+    };
+
+    /* ---------------- Stomach: J-shaped variable-radius lofted tube ---------------- */
+    ORGAN_MESH.stomach = {
+      parts: [{
+        mesh: bake(tubeG([
+            [0.010, 0.060, 0.000],
+            [0.020, 0.040, 0.004],
+            [0.036, 0.042, 0.002],
+            [0.045, 0.015, 0.008],
+            [0.030, -0.018, 0.010],
+            [-0.005, -0.028, 0.008],
+            [-0.030, -0.012, 0.004],
+            [-0.042, -0.002, 0.000]
+          ], [0.009, 0.020, 0.028, 0.036, 0.034, 0.024, 0.012, 0.009], { samplesPerSeg: 5, seg: 18 })),
+        offset: [0, 0, 0], scale: [1, 1, 1], pattern: 0
+      }],
+      pick: [
+        { offset: [0.014, 0.004, 0.006], scale: [0.048, 0.050, 0.042] },
+        { offset: [-0.034, -0.010, 0.004], scale: [0.022, 0.018, 0.018] },
+        { offset: [0.016, 0.052, 0.000], scale: [0.016, 0.022, 0.014] }
+      ]
+    };
+
+    /* ---------------- Pancreas: elongated lobulated comma behind stomach ---------------- */
+    ORGAN_MESH.pancreas = {
+      parts: [{
+        mesh: bake(tubeG([
+            [-0.066, -0.006, 0.006], [-0.040, 0.002, 0.002], [-0.010, 0.008, 0.000],
+            [0.022, 0.013, -0.002], [0.048, 0.016, -0.004], [0.068, 0.018, -0.004]
+          ], [0.018, 0.014, 0.011, 0.009, 0.007, 0.004], { samplesPerSeg: 4, seg: 12, bumpy: 0.15, bumpFreq: 9 })),
+        offset: [0, 0, 0], scale: [1, 1, 1], pattern: 0
+      }],
+      pick: [
+        { offset: [-0.052, -0.002, 0.004], scale: [0.026, 0.022, 0.020] },
+        { offset: [0.000, 0.008, -0.002], scale: [0.040, 0.018, 0.018] },
+        { offset: [0.052, 0.016, -0.004], scale: [0.026, 0.014, 0.014] }
+      ]
+    };
+
+    /* ---------------- Spleen: curved crescent on left flank ---------------- */
+    ORGAN_MESH.spleen = {
+      parts: [{
+        mesh: bake(tubeG([
+            [-0.006, 0.034, 0.006], [0.004, 0.014, 0.002], [0.006, -0.008, 0.000],
+            [-0.002, -0.028, -0.004], [-0.012, -0.038, -0.006]
+          ], [0.012, 0.024, 0.026, 0.020, 0.010], { samplesPerSeg: 4, seg: 14 })),
+        offset: [0, 0, 0], scale: [1, 1, 1], pattern: 0
+      }],
+      pick: [{ offset: [0, 0, 0], scale: [0.028, 0.046, 0.036] }]
+    };
+
+    /* ---------------- Kidneys: bean shape with medial hilum + ureters into bladder ---------------- */
+    const kidneyCache = {};
+    const buildKidney = (medial) => gridG((u, v) => {
+      const th = v * Math.PI;
+      const y = Math.cos(th) * 0.044;
+      const st = Math.sin(th);
+      const ph = u * Math.PI * 2;
+      let dx = st * Math.cos(ph) * 0.030;
+      let dz = st * Math.sin(ph) * 0.028;
+      const m = medial * Math.cos(ph);
+      const indent = 1 - 0.58 * Math.exp(-Math.pow(y / 0.022, 2)) * Math.pow(Math.max(0, m), 1.4);
+      dx *= indent;
+      dz *= (0.75 + 0.25 * indent);
+      return [dx, y, dz];
+    }, 26, 18, true, true);
+
+    const makeKidney = (id, side) => {
+      const medial = side === 'r' ? 1 : -1;
+      if (!kidneyCache[side]) kidneyCache[side] = bake(buildKidney(medial));
+      const organ = INTERNAL_ORGANS.find(o => o.id === id);
+      const px = organ.pos[0], py = organ.pos[1], pz = organ.pos[2];
+      const toLocal = (p) => [p[0] - px, p[1] - py, p[2] - pz];
+      const s = side === 'r' ? -1 : 1;
+      const worldPts = [
+        [s * 0.040, 1.024 - (side === 'r' ? 0 : 0.007), -0.040],
+        [s * 0.034, 0.985, -0.030],
+        [s * 0.026, 0.930, -0.005],
+        [s * 0.016, 0.885, 0.020],
+        [s * 0.006, 0.858, 0.040]
+      ];
+      ORGAN_MESH[id] = {
+        parts: [
+          { mesh: kidneyCache[side], offset: [0, 0, 0], scale: [1, 1, 1], pattern: 0 },
+          { mesh: bake(tubeG(worldPts.map(toLocal), [0.0042, 0.0040, 0.0036, 0.0034, 0.0030], { samplesPerSeg: 4, seg: 8 })),
+            offset: [0, 0, 0], scale: [1, 1, 1], pattern: 0, color: [0.78, 0.50, 0.44] }
+        ],
+        pick: [
+          { offset: [0, 0, 0], scale: [0.034, 0.048, 0.032] },
+          { offset: [s * 0.022, -0.08, 0.045], scale: [0.016, 0.085, 0.020] }
+        ]
+      };
+    };
+    makeKidney('kidney_r', 'r');
+    makeKidney('kidney_l', 'l');
+
+    /* ---------------- Large intestine: U-shaped haustrated frame + sigmoid ---------------- */
+    ORGAN_MESH.large_intestine = {
+      parts: [{
+        mesh: bake(tubeG([
+            [-0.075, -0.060, 0.000],
+            [-0.082, -0.020, -0.006],
+            [-0.086, 0.030, -0.010],
+            [-0.086, 0.080, -0.008],
+            [-0.075, 0.120, -0.004],
+            [-0.040, 0.128, 0.006],
+            [0.005, 0.124, 0.012],
+            [0.045, 0.128, 0.008],
+            [0.078, 0.132, -0.002],
+            [0.090, 0.116, -0.012],
+            [0.094, 0.070, -0.024],
+            [0.092, 0.020, -0.028],
+            [0.088, -0.030, -0.026],
+            [0.080, -0.067, -0.018],
+            [0.060, -0.087, -0.004],
+            [0.032, -0.097, 0.006],
+            [0.004, -0.085, -0.006],
+            [-0.014, -0.099, -0.016],
+            [-0.006, -0.123, -0.026],
+            [0.000, -0.143, -0.030]
+          ], [0.019, 0.019, 0.019, 0.019, 0.019, 0.018, 0.018, 0.018, 0.017, 0.018, 0.018, 0.018, 0.017, 0.016, 0.015, 0.015, 0.014, 0.014, 0.013, 0.013],
+          { samplesPerSeg: 5, seg: 14, haustra: 26 })),
+        offset: [0, 0, 0], scale: [1, 1, 1], pattern: 0
+      }],
+      pick: [
+        { offset: [-0.085, 0.028, -0.008], scale: [0.026, 0.105, 0.030] },
+        { offset: [0.090, 0.024, -0.020], scale: [0.026, 0.100, 0.026] },
+        { offset: [0.000, 0.128, 0.006], scale: [0.090, 0.028, 0.030] },
+        { offset: [0.038, -0.078, 0.000], scale: [0.060, 0.030, 0.028] }
+      ]
+    };
+
+    /* ---------------- Small intestine: tightly coiled serpentine loops ---------------- */
+    const buildBowelPath = () => {
+      const pts = [];
+      const rows = 6;
+      for (let k = 0; k < rows; k++) {
+        const yRow = 0.048 - k * 0.0192;
+        const dir = (k % 2 === 0) ? 1 : -1;
+        const samps = 11;
+        for (let i = 0; i < samps; i++) {
+          const s = i / (samps - 1);
+          const xx = dir * (-0.050 + 0.100 * s) * (k === 0 || k === rows - 1 ? 0.92 : 1);
+          const yy = yRow + 0.0082 * Math.sin(s * Math.PI * 3.0 + k * 1.1);
+          const zz = 0.006 + 0.009 * Math.sin(s * Math.PI * 2.0 + k * 1.4);
+          pts.push([xx, yy, zz]);
+        }
+        if (k < rows - 1) {
+          const endX = dir * 0.055;
+          pts.push([endX, yRow - 0.006, 0.016]);
+          pts.push([endX * 0.98, yRow - 0.014, -0.002]);
+        }
+      }
+      return pts;
+    };
+    {
+      const pts = buildBowelPath();
+      const radii = pts.map(() => 0.0082);
+      ORGAN_MESH.small_intestine = {
+        parts: [{ mesh: bake(tubeG(pts, radii, { samplesPerSeg: 3, seg: 7 })), offset: [0, 0, 0], scale: [1, 1, 1], pattern: 0 }],
+        pick: [{ offset: [0, 0, 0.006], scale: [0.060, 0.058, 0.030] }]
+      };
+    }
+
+    /* ---------------- Cecum + appendix (bright coral finger) ---------------- */
+    ORGAN_MESH.appendix = {
+      parts: [
+        { mesh: boxMesh, offset: [0.0, 0.004, 0.0], scale: [0.026, 0.028, 0.026], pattern: 0, color: [0.86, 0.54, 0.46] },
+        { mesh: bake(tubeG([
+            [0.002, -0.018, 0.006], [0.010, -0.032, 0.012], [0.022, -0.040, 0.008],
+            [0.032, -0.036, -0.002], [0.036, -0.026, -0.008]
+          ], [0.0065, 0.0058, 0.0050, 0.0042, 0.0032], { samplesPerSeg: 4, seg: 10 })), offset: [0, 0, 0], scale: [1, 1, 1], pattern: 0, color: [1.0, 0.42, 0.34] }
+      ],
+      pick: [
+        { offset: [0.0, 0.002, 0.0], scale: [0.028, 0.030, 0.028] },
+        { offset: [0.020, -0.034, 0.002], scale: [0.026, 0.018, 0.016] }
+      ]
+    };
+
+    /* ---------------- Bladder: smooth pear dome ---------------- */
+    ORGAN_MESH.bladder = {
+      parts: [{
+        mesh: bake(loftG('y', [
+            { y: -0.028, cx: 0, cz: 0.000, rx: 0.020, rz: 0.020, exp: 0.90 },
+            { y: -0.020, cx: 0, cz: 0.002, rx: 0.034, rz: 0.030, exp: 0.90 },
+            { y: -0.006, cx: 0, cz: 0.004, rx: 0.042, rz: 0.036, exp: 0.95 },
+            { y: 0.010, cx: 0, cz: 0.004, rx: 0.036, rz: 0.032, exp: 0.95 },
+            { y: 0.022, cx: 0, cz: 0.002, rx: 0.024, rz: 0.022, exp: 0.95 },
+            { y: 0.032, cx: 0, cz: 0.000, rx: 0.010, rz: 0.010, exp: 1.00 }
+          ], 22)), offset: [0, 0, 0], scale: [1, 1, 1], pattern: 0
+      }],
+      pick: [{ offset: [0, 0.004, 0], scale: [0.046, 0.036, 0.038] }]
+    };
+
+    /* ---------------- Spine regions (visualized by the skeleton) ---------------- */
+    for (const id of ['spine_cervical', 'spine_thoracic', 'spine_lumbar']) {
+      const o = INTERNAL_ORGANS.find(x => x.id === id);
+      if (o) ORGAN_MESH[id] = { parts: [], pick: [{ offset: [0, 0, 0], scale: [o.scale[0] * 1.25, o.scale[1], o.scale[2] * 1.25] }] };
+    }
+  }
+
+
+  /* =====================================================================
+     4. SUBDIVIDED MUSCLE LAYER (paired anatomical muscle groups, striated shader)
+     Sign convention: s = -1 => anatomical RIGHT (-X), s = +1 => anatomical LEFT (+X)
+  ===================================================================== */
+  const MUSCLE_BASES = [];
+  const addM = (o) => MUSCLE_BASES.push(o);
+
+  const MC = {
+    neck: [0.82, 0.34, 0.28],
+    shoulder: [0.83, 0.36, 0.29],
+    chest: [0.81, 0.31, 0.26],
+    back: [0.77, 0.28, 0.24],
+    abs: [0.85, 0.37, 0.29],
+    arm: [0.82, 0.33, 0.27],
+    leg: [0.79, 0.30, 0.25],
+    glute: [0.77, 0.29, 0.25]
+  };
+
+  // ---- 목 / 어깨 ----
+  addM({
+    id: 'sternocleidomastoid', name: '흉쇄유돌근', short: '흉쇄유돌근', region: '목 앞·옆', group: 'neck', color: MC.neck,
+    summary: '귀 뒤에서 쇄골·흉골까지 비스듬히 이어지는 목 옆 굵은 근육으로, 고개를 돌리거나 숙일 때 뻐근하고 당기는 부위입니다.',
+    causes: [
+      { title: '거북목·스마트폰 목', desc: '고개를 앞으로 숙인 채 오래 있으면 목 앞·옆 근육이 짧아지며 뻣뻣해집니다.' },
+      { title: '수면 자세·담 결림', desc: '베개가 높거나 한쪽으로만 자면 아침에 고개 돌리기가 힘들 정도로 당겨요.' },
+      { title: '긴장성 두통 연관', desc: '이 근육의 뭉침이 관자놀이·뒷머리 두통으로 이어지기도 합니다.' }
+    ],
+    actions: [
+      '어깨를 내리고 턱을 살짝 들어 목을 길게 세우기',
+      '아픈 쪽 반대 방향으로 고개를 천천히 기울여 15초 유지, 좌우 3회 반복',
+      '따뜻한 수건으로 목 옆을 10분 온찜질한 뒤 부드럽게 주무르기'
+    ],
+    depts: ['정형외과', '재활의학과', '이비인후과'],
+    redFlags: [
+      '고열과 함께 목이 뻣뻣해 턱을 가슴에 붙이기 힘든 경우',
+      '목을 돌릴 때 어지럼과 함께 한쪽 팔 저림이 동반되는 경우'
+    ],
+    build: (s) => ({ tubes: [
+      { pts: [[s*0.072,1.565,-0.012],[s*0.062,1.53,0.012],[s*0.048,1.49,0.032],[s*0.034,1.445,0.052],[s*0.020,1.405,0.058]], radii: [0.010,0.013,0.014,0.012,0.010] }
+    ], blobs: [] })
+  });
+
+  addM({
+    id: 'trapezius_upper', name: '승모근 상부', short: '승모근 상부', region: '목덜미~어깨 위', group: 'shoulder', color: MC.shoulder,
+    summary: '목덜미에서 어깨 위까지 걸쳐 있는 승모근 윗부분으로, 오래 앉아 있는 자세에서 가장 먼저 돌처럼 뭉치는 부위입니다.',
+    causes: [
+      { title: '장시간 앉아 굽은 어깨', desc: '모니터·스마트폰을 내려다보면 목덜미와 어깨 위 근육이 계속 긴장해 뭉칩니다.' },
+      { title: '한쪽 어깨만 메는 가방', desc: '무거운 가방이나 한쪽으로 기댄 자세로 좌우 근육 긴장이 달라져 한쪽이 더 아파요.' },
+      { title: '스트레스성 긴장', desc: '긴장하면 무의식적으로 어깨를 귀 쪽으로 올려 근막이 단단하게 굳어요.' }
+    ],
+    actions: [
+      '귀를 어깨 쪽으로 천천히 당겨 20초 유지, 좌우 3회 반복',
+      '어깨를 귀 쪽으로 올렸다가 힘을 빼며 내리기 10회',
+      '온찜질 15분 후 마사지볼로 뭉친 부분을 부드럽게 풀기'
+    ],
+    depts: ['정형외과', '재활의학과', '통증의학과'],
+    redFlags: [
+      '갑작스러운 한쪽 어깨 처짐과 팔을 들기 힘든 경우',
+      '가슴 조임·호흡곤란과 함께 목·어깨 통증이 올 때'
+    ],
+    build: (s) => ({ tubes: [
+      { pts: [[s*0.030,1.525,-0.040],[s*0.070,1.475,-0.040],[s*0.115,1.425,-0.025],[s*0.155,1.392,-0.005],[s*0.180,1.365,0.008]], radii: [0.018,0.026,0.030,0.026,0.015], opts: { flatNormal: [0,0,-1], flatK: 0.75 } }
+    ], blobs: [] })
+  });
+
+  addM({
+    id: 'trapezius_mid', name: '승모근 중부', short: '승모근 중부', region: '등 윗부분(날개뼈 사이)', group: 'back', color: MC.back,
+    summary: '좌우 날개뼈 사이 등 윗부분을 가로지르는 승모근 가운데 부분으로, 구부정한 자세에서 뻐근하게 굳는 부위입니다.',
+    causes: [
+      { title: '라운드 숄더·거북목', desc: '어깨가 앞으로 말리면 등 윗부분 근육이 늘어나며 만성적으로 뻐근해집니다.' },
+      { title: '무거운 배낭·한 자세 유지', desc: '배낭을 오래 메거나 같은 자세로 앉아 있으면 날개뼈 사이가 굳어요.' },
+      { title: '어깨 관절 가동 제한', desc: '어깨를 잘 못 쓰게 되면 승모근 중부가 대신 일해 피로가 쌓입니다.' }
+    ],
+    actions: [
+      '가슴을 활짝 펴고 어깨뼈를 등 뒤로 모으기 10회',
+      '마사지볼이나 폼롤러로 날개뼈 사이를 부드럽게 풀기',
+      '40분마다 일어나 가슴을 펴고 어깨를 돌리기'
+    ],
+    depts: ['재활의학과', '정형외과', '통증의학과'],
+    redFlags: [
+      '양쪽 날개뼈 사이가 아프고 밤에 식은땀이 나는 경우',
+      '팔 저림·감각 이상이 함께 있는 경우'
+    ],
+    build: (s) => ({ tubes: [
+      { pts: [[s*0.018,1.345,-0.082],[s*0.060,1.340,-0.078],[s*0.105,1.330,-0.066],[s*0.150,1.320,-0.048]], radii: [0.024,0.030,0.028,0.018], opts: { flatNormal: [0,0,-1], flatK: 0.55 } }
+    ], blobs: [] })
+  });
+
+  addM({
+    id: 'deltoid', name: '삼각근', short: '삼각근', region: '어깨 겉면', group: 'shoulder', color: MC.shoulder,
+    summary: '어깨를 감싸는 삼각형 모양 근육으로, 팔을 옆이나 위로 들어올릴 때 아프고 뻐근한 부위입니다.',
+    causes: [
+      { title: '팔을 한 방향으로 반복 사용', desc: '물건을 들어 올리거나 팔을 뻗는 동작을 반복하면 어깨 앞·옆이 아파요.' },
+      { title: '무거운 물건·오버헤드 운동', desc: '숄더프레스, 무거운 짐 들기 후 어깨가 뻐근하고 힘이 빨리 빠집니다.' },
+      { title: '어깨 충돌·회전근개 자극', desc: '팔을 90도 이상 들 때 어깨 속이 걸리는 느낌이 오며 삼각근이 같이 아플 수 있어요.' }
+    ],
+    actions: [
+      '팔을 몸 앞으로 교차해 어깨 뒤쪽을 스트레칭 20초',
+      '팔을 어깨 높이 이하로만 움직이며 휴식하기',
+      '팔꿈치를 굽힌 채 어깨로 작은 원 그리기로 가볍게 풀기'
+    ],
+    depts: ['정형외과', '재활의학과'],
+    redFlags: [
+      '팔을 들지 못할 정도로 통증이 심하거나 밤에 쑤셔 잠을 깨는 경우',
+      '부딪힌 뒤 어깨가 멍들고 부어오르거나 변형된 경우'
+    ],
+    build: (s) => ({ tubes: [
+      { pts: [[s*0.145,1.375,0.018],[s*0.195,1.360,0.026],[s*0.228,1.315,0.020],[s*0.238,1.270,0.008],[s*0.232,1.225,0.000]], radii: [0.020,0.030,0.032,0.028,0.018] }
+    ], blobs: [] })
+  });
+
+  // ---- 가슴 / 등 ----
+  addM({
+    id: 'pectoralis_major', name: '대흉근', short: '대흉근', region: '앞가슴', group: 'chest', color: MC.chest,
+    summary: '가슴 앞쪽을 덮는 부채꼴 근육으로, 팔을 벌리거나 가슴을 펴는 동작에서 당기고 아픈 부위입니다.',
+    causes: [
+      { title: '벤치프레스·푸시업 과부하', desc: '가슴 운동 다음 날 팔을 벌리거나 기침할 때 앞가슴이 뻐근하게 당겨요.' },
+      { title: '기침·재채기 후 근육 뭉침', desc: '감기로 기침을 많이 하면 가슴 근육이 과로해 누를 때 아플 수 있어요.' },
+      { title: '굽은 어깨로 가슴이 오그라든 자세', desc: '오래 컴퓨터 앞에 앉으면 대흉근이 짧아져 어깨가 앞으로 말립니다.' }
+    ],
+    actions: [
+      '문틀에 팔을 대고 몸을 앞으로 기울여 가슴 스트레칭 20초',
+      '운동 강도·무게를 줄이고 48시간 휴식하기',
+      '가슴을 활짝 펴는 흉추 스트레칭과 어깨 뒤로 모으기'
+    ],
+    depts: ['정형외과', '재활의학과', '순환기내과'],
+    redFlags: [
+      '움직임과 무관하게 가슴이 짓눌리고 왼팔·턱으로 뻗치는 통증은 즉시 119',
+      '숨을 깊게 들이쉴 때 찌르는 통증과 호흡곤란이 함께 있는 경우'
+    ],
+    build: (s) => ({ tubes: [
+      { pts: [[s*0.020,1.335,0.092],[s*0.085,1.315,0.094],[s*0.150,1.295,0.066],[s*0.200,1.275,0.036]], radii: [0.024,0.034,0.030,0.018], opts: { flatNormal: [0,0,1], flatK: 0.62 } },
+      { pts: [[s*0.025,1.368,0.078],[s*0.100,1.352,0.076],[s*0.180,1.305,0.038]], radii: [0.020,0.026,0.016], opts: { flatNormal: [0,0,1], flatK: 0.62 } },
+      { pts: [[s*0.022,1.278,0.090],[s*0.090,1.272,0.090],[s*0.165,1.268,0.050]], radii: [0.022,0.028,0.016], opts: { flatNormal: [0,0,1], flatK: 0.62 } }
+    ], blobs: [] })
+  });
+
+  addM({
+    id: 'serratus_anterior', name: '전거근 · 옆갈비', short: '전거근', region: '옆가슴 갈비뼈 위', group: 'chest', color: MC.chest,
+    summary: '갈비뼈 옆면을 손가락처럼 감싸는 근육으로, 기침이나 팔을 앞으로 뻗는 동작 후 옆갈비가 찌릿한 부위입니다.',
+    causes: [
+      { title: '기침·재채기 반복', desc: '기침을 많이 하면 옆갈비 근육이 뭉쳐 숨 쉬거나 몸을 돌릴 때 아파요.' },
+      { title: '팔을 앞으로 미는 동작 과사용', desc: '푸시업·프레스 등 밀기 동작 후 옆갈비가 욱신거립니다.' },
+      { title: '갈비뼈 타박·늑연골 자극', desc: '부딪힌 뒤 또는 원인 없이 갈비뼈 사이를 누르면 콕 집어 아플 수 있어요.' }
+    ],
+    actions: [
+      '기침을 억지로 참지 말고 가슴을 부드럽게 두드려 가래 배출 돕기',
+      '팔을 앞으로 미는 동작을 피하고 온찜질 10분 하기',
+      '숨을 얕고 편안하게 쉬며 통증 없는 범위에서 어깨 돌리기'
+    ],
+    depts: ['정형외과', '호흡기내과', '재활의학과'],
+    redFlags: [
+      '갈비뼈를 부딪힌 뒤 숨쉬기가 힘들 정도로 아픈 경우',
+      '기침·발열·객혈이 함께 나타나는 경우'
+    ],
+    build: (s) => ({ tubes: [0,1,2,3].map(k => ({
+      pts: [[s*0.146,1.255-k*0.032,0.050-k*0.008],[s*0.164,1.248-k*0.032,0.018-k*0.008],[s*0.154,1.240-k*0.032,-0.018-k*0.006]],
+      radii: [0.012,0.015,0.010], opts: { flatNormal: [s,0,0], flatK: 0.55 }
+    })), blobs: [] })
+  });
+
+  addM({
+    id: 'latissimus', name: '광배근', short: '광배근', region: '옆·뒤 등(겨드랑이 아래)', group: 'back', color: MC.back,
+    summary: '등 옆에서 겨드랑이 아래로 올라가는 넓은 근육으로, 물건을 위로 당기거나 팔을 들 때 등 옆이 당기는 부위입니다.',
+    causes: [
+      { title: '턱걸이·로잉·등 운동 과부하', desc: '등 운동 다음 날 팔을 올리면 겨드랑이 아래 등 옆이 당기고 뻐근해요.' },
+      { title: '오래 앉아 등이 굽은 자세', desc: '등이 둥글게 굽으면 광배근이 짧아져 어깨를 올리기 어려워집니다.' },
+      { title: '테니스·배드민턴 회전 동작', desc: '몸통을 비틀며 팔을 휘두르는 동작 후 등 옆이 욱신거릴 수 있어요.' }
+    ],
+    actions: [
+      '손을 위로 뻗어 옆구리와 등 옆을 길게 늘여 20초 유지',
+      '마사지볼을 등 옆에 대고 벽에 기대어 부드럽게 풀기',
+      '당기는 운동은 2~3일 쉬고 가벼운 어깨 돌리기로 회복하기'
+    ],
+    depts: ['정형외과', '재활의학과', '통증의학과'],
+    redFlags: [
+      '등 옆 통증과 함께 숨이 차거나 마른기침이 오래가는 경우',
+      '팔을 올릴 때 힘이 빠지고 저림이 심해지는 경우'
+    ],
+    build: (s) => ({ tubes: [
+      { pts: [[s*0.035,0.935,-0.078],[s*0.085,1.02,-0.074],[s*0.120,1.12,-0.066],[s*0.140,1.21,-0.054],[s*0.150,1.28,-0.028],[s*0.185,1.315,0.000]], radii: [0.030,0.048,0.052,0.046,0.036,0.022], opts: { flatNormal: [0,0,-1], flatK: 0.45 } }
+    ], blobs: [] })
+  });
+
+  addM({
+    id: 'erector_spinae', name: '척추기립근', short: '척추기립근', region: '척추 양옆 허리·등', group: 'back', color: MC.back,
+    summary: '척추 양옆을 따라 세로로 길게 붙은 두 기둥 근육으로, 허리를 숙이거나 오래 서 있을 때 뻐근한 부위입니다.',
+    causes: [
+      { title: '허리 삐끗·근육 염좌', desc: '무거운 물건을 들거나 몸을 급히 틀 때 허리 옆 근육이 늘어나 움직이기 힘들어요.' },
+      { title: '오래 앉거나 무거운 짐 들기', desc: '허리를 받쳐주는 근육이 오래 긴장하면 묵직하게 뻐근해집니다.' },
+      { title: '코어 근육 약화', desc: '복부·둔부 근육이 약하면 허리 기립근이 과로해 만성 요통이 생기기 쉬워요.' }
+    ],
+    actions: [
+      '무릎 아래 베개를 받치고 누워 허리 긴장 풀기',
+      '초기 48시간은 냉찜질, 이후에는 온찜질 15분 적용',
+      '고양이-소 자세로 척추를 천천히 굽혔다 펴기 10회'
+    ],
+    depts: ['정형외과', '재활의학과', '신경외과'],
+    redFlags: [
+      '대소변 조절이 안 되거나 엉덩이·사타구니 감각이 무뎌지는 경우(응급)',
+      '다리 힘이 빠져 발목이 푹 꺾이는 경우'
+    ],
+    build: (s) => ({ tubes: [
+      { pts: [[s*0.030,0.86,-0.072],[s*0.032,0.96,-0.078],[s*0.032,1.08,-0.080],[s*0.035,1.20,-0.082],[s*0.040,1.30,-0.076],[s*0.045,1.36,-0.066]], radii: [0.022,0.028,0.030,0.030,0.026,0.018], opts: { flatNormal: [0,0,-1], flatK: 0.70 } }
+    ], blobs: [] })
+  });
+
+  addM({
+    id: 'rhomboid', name: '능형근 · 견갑부', short: '능형근', region: '날개뼈 안쪽', group: 'back', color: MC.back,
+    summary: '척추와 날개뼈 사이를 잇는 근육으로, 날개뼈 안쪽이 쑤시거나 누르면 아픈 부위입니다.',
+    causes: [
+      { title: '장시간 컴퓨터·구부정한 자세', desc: '어깨를 앞으로 말고 오래 앉으면 날개뼈 사이 근육이 늘어나며 아파요.' },
+      { title: '날개뼈 당기기 운동 반복', desc: '로잉·등 운동 후 날개뼈 안쪽이 뻐근하고 뭉치는 느낌이 듭니다.' },
+      { title: '스트레스로 어깨를 웅크리는 습관', desc: '어깨를 올리고 웅크리면 견갑 주변 근육이 단단하게 굳어요.' }
+    ],
+    actions: [
+      '가슴 앞쪽을 문틀로 스트레칭 20초',
+      '어깨를 뒤로 모았다가 천천히 풀기 10회',
+      '날개뼈 사이에 온찜질 15분 하기'
+    ],
+    depts: ['재활의학과', '정형외과', '통증의학과'],
+    redFlags: [
+      '날개뼈 주변 통증과 함께 팔·손 저림이 생기는 경우',
+      '숨을 쉴 때 날카롭게 찌르는 통증과 발열이 있는 경우'
+    ],
+    build: (s) => ({ tubes: [
+      { pts: [[s*0.020,1.300,-0.086],[s*0.060,1.285,-0.080],[s*0.100,1.265,-0.070],[s*0.130,1.240,-0.056]], radii: [0.022,0.030,0.030,0.020], opts: { flatNormal: [0,0,-1], flatK: 0.55 } }
+    ], blobs: [] })
+  });
+
+  // ---- 복부 ----
+  const rectusInfo = {
+    summary: '배꼽 양옆을 세로로 지나는 복직근(식스팩)입니다. 윗몸일으키기 후 배가 뻐근하거나 기침·배변 시 당기는 부위입니다.',
+    causes: [
+      { title: '윗몸일으키기·크런치 과부하', desc: '복근 운동 다음 날 숨을 깊게 쉬거나 일어날 때 배 중앙이 뻐근하게 아파요.' },
+      { title: '기침·재채기 반복으로 복벽 긴장', desc: '기침을 많이 하면 배 근육이 과로해 누를 때 통증이 생깁니다.' },
+      { title: '코어 약화·식후 팽만감', desc: '복벽이 약하면 식후 더부룩함과 함께 배 중앙이 당기는 느낌이 들 수 있어요.' }
+    ],
+    actions: [
+      '무리한 복근 운동을 멈추고 편히 쉬기',
+      '따뜻한 온찜질로 복근 경련을 부드럽게 풀기',
+      '숨을 내쉬며 배를 부드럽게 당겼다 놓기 10회'
+    ],
+    depts: ['정형외과', '재활의학과', '소화기내과'],
+    redFlags: [
+      '배가 돌처럼 단단하고 누를 때 견디기 힘들게 아픈 경우',
+      '복부를 부딪힌 뒤 멍이 번지고 어지러운 경우'
+    ]
+  };
+  const rectusSegs = [
+    { id: 'rectus_upper1', name: '복직근 · 상복부 (윗블록)', short: '복직근 상부', region: '상복부 복벽', y: 1.105, hh: 0.031, z: 0.088 },
+    { id: 'rectus_upper2', name: '복직근 · 상복부 (아랫블록)', short: '복직근 상부', region: '상복부 복벽', y: 1.030, hh: 0.030, z: 0.082 },
+    { id: 'rectus_mid', name: '복직근 · 중복부 (배꼽 높이)', short: '복직근 중부', region: '중복부 복벽', y: 0.955, hh: 0.029, z: 0.088 },
+    { id: 'rectus_lower', name: '복직근 · 하복부', short: '복직근 하부', region: '하복부 복벽', y: 0.885, hh: 0.028, z: 0.086 }
+  ];
+  rectusSegs.forEach(seg => {
+    addM(Object.assign({
+      id: seg.id, name: seg.name, short: seg.short, region: seg.region, group: 'abs', color: MC.abs,
+      build: (s) => ({ tubes: [], blobs: [{ pos: [s * 0.036, seg.y, seg.z], scale: [0.033, seg.hh, 0.019] }] })
+    }, rectusInfo));
+  });
+
+  addM({
+    id: 'external_oblique', name: '외복사근', short: '외복사근', region: '옆구리', group: 'abs', color: MC.abs,
+    summary: '옆구리를 대각선으로 감싸는 근육으로, 몸을 비틀거나 옆으로 굽힐 때 옆구리가 당기는 부위입니다.',
+    causes: [
+      { title: '몸통 비틀기 운동 과부하', desc: '러시안 트위스트·사이드 크런치 후 옆구리가 뻐근하고 몸을 돌리기 힘들어요.' },
+      { title: '기침 후 옆구리 근육 늘어남', desc: '격한 기침 뒤 옆구리가 결리는 듯 아픈 경우가 흔합니다.' },
+      { title: '옆구리 가스·대장 자극과 감별 필요', desc: '누르면 아픈 게 아니라 속에서 부글거리며 아프다면 장 문제일 수 있어요.' }
+    ],
+    actions: [
+      '옆으로 누워 아픈 쪽 옆구리를 길게 늘여 20초',
+      '비틀기 운동을 피하고 온찜질하기',
+      '배를 시계 방향으로 가볍게 마사지해 가스 이동 돕기'
+    ],
+    depts: ['정형외과', '재활의학과', '소화기내과'],
+    redFlags: [
+      '옆구리 통증과 고열·오한·소변 이상(신장·요로 감염 의심)',
+      '옆구리를 부딪힌 뒤 통증이 점점 심해지고 어지러운 경우'
+    ],
+    build: (s) => ({ tubes: [
+      { pts: [[s*0.082,1.135,0.058],[s*0.110,1.08,0.040],[s*0.120,1.00,0.030],[s*0.108,0.925,0.045],[s*0.068,0.875,0.074]], radii: [0.028,0.040,0.042,0.036,0.022], opts: { flatNormal: [s,0,0], flatK: 0.45 } },
+      { pts: [[s*0.128,1.162,0.046],[s*0.114,1.132,0.060],[s*0.098,1.102,0.068]], radii: [0.013,0.016,0.012], opts: { flatNormal: [s,0,0], flatK: 0.50 } },
+      { pts: [[s*0.128,1.132,0.046],[s*0.114,1.102,0.060],[s*0.098,1.072,0.068]], radii: [0.013,0.016,0.012], opts: { flatNormal: [s,0,0], flatK: 0.50 } }
+    ], blobs: [] })
+  });
+
+  // ---- 팔 ----
+  addM({
+    id: 'biceps', name: '상완이두근', short: '상완이두근', region: '위팔 앞쪽', group: 'arm', color: MC.arm,
+    summary: '위팔 앞쪽의 굵은 근육으로, 물건을 들어 올리거나 팔꿈치를 굽힐 때 위팔 앞이 뻐근한 부위입니다.',
+    causes: [
+      { title: '무거운 물건·이두 컬 과부하', desc: '장을 보거나 컬 운동 후 팔꿈치를 펴면 위팔 앞이 당기고 아파요.' },
+      { title: '팔꿈치를 반복적으로 굽히는 작업', desc: '상자 옮기기처럼 반복해서 들어 올리면 이두근이 피로해집니다.' },
+      { title: '이두근 힘줄 자극', desc: '어깨 앞쪽 힘줄이 자극받으면 위팔 위쪽을 누를 때 아플 수 있어요.' }
+    ],
+    actions: [
+      '팔을 편히 내리고 무거운 들기 중단하기',
+      '어깨를 뒤로 편 채 벽에 팔을 대고 천천히 굽혀 스트레칭 20초',
+      '초기 열감·부음이 있으면 냉찜질하기'
+    ],
+    depts: ['정형외과', '재활의학과'],
+    redFlags: [
+      '팔꿈치를 굽히는 힘이 갑자기 빠지고 팔 앞이 움푹 들어간 경우(힘줄 파열 의심)',
+      '팔 전체가 붓고 저려 잠들기 어려운 경우'
+    ],
+    build: (s) => ({ tubes: [
+      { pts: [[s*0.236,1.03,0.030],[s*0.230,1.10,0.020],[s*0.224,1.18,0.016],[s*0.214,1.26,0.010],[s*0.200,1.32,0.008]], radii: [0.012,0.022,0.028,0.024,0.014] }
+    ], blobs: [] })
+  });
+
+  addM({
+    id: 'triceps', name: '상완삼두근', short: '상완삼두근', region: '위팔 뒤쪽', group: 'arm', color: MC.arm,
+    summary: '위팔 뒤쪽 근육으로, 팔을 펴거나 머리 위로 드는 동작 후 위팔 뒤가 뻐근하고 누르면 아픈 부위입니다.',
+    causes: [
+      { title: '딥스·푸시업 과부하', desc: '팔 뒤로 미는 운동 후 팔꿈치를 굽힐 때 위팔 뒤가 당기고 아파요.' },
+      { title: '장시간 팔을 들고 있는 작업', desc: '머리 위로 팔을 들고 일하면 삼두근이 오래 긴장해 뻐근해집니다.' },
+      { title: '근육통·힘줄 자극', desc: '팔꿈치 뒤쪽 힘줄이 자극받으면 팔을 펼 때 통증이 생길 수 있어요.' }
+    ],
+    actions: [
+      '팔을 머리 뒤로 넘겨 팔꿈치를 굽히며 스트레칭 20초',
+      '팔을 올리는 운동을 며칠 쉬기',
+      '온찜질과 가벼운 마사지로 뭉침 풀기'
+    ],
+    depts: ['정형외과', '재활의학과'],
+    redFlags: [
+      '팔을 펴지 못할 정도의 통증과 붓기가 있는 경우',
+      '팔 뒤쪽이 멍들고 힘이 빠지는 경우'
+    ],
+    build: (s) => ({ tubes: [
+      { pts: [[s*0.246,1.02,-0.024],[s*0.236,1.10,-0.026],[s*0.224,1.20,-0.028],[s*0.210,1.28,-0.020],[s*0.194,1.33,-0.010]], radii: [0.013,0.022,0.028,0.024,0.014] }
+    ], blobs: [] })
+  });
+
+  addM({
+    id: 'forearm', name: '전완근', short: '전완근', region: '아래팔', group: 'arm', color: MC.arm,
+    summary: '팔꿈치부터 손목까지 이어지는 아래팔 근육으로, 타이핑·그립 사용 후 전완이 뻐근하고 손목이 아픈 부위입니다.',
+    causes: [
+      { title: '테니스엘보·골프엘보', desc: '물건을 반복해서 쥐거나 라켓을 휘두르면 팔꿈치 주변 힘줄이 아파요.' },
+      { title: '스마트폰·마우스 장시간 사용', desc: '타자와 마우스를 오래 쓰면 아래팔 근육이 뻐근하고 손목이 묵직합니다.' },
+      { title: '손목 힘줄염·터널 증후군 연관', desc: '손목을 꺾거나 손가락이 저리면 신경 압박을 함께 확인해야 해요.' }
+    ],
+    actions: [
+      '손목을 부드럽게 위아래로 움직여 스트레칭 15초씩 반복',
+      '키보드·마우스 패드로 손목을 높게 받치기',
+      '따뜻한 물에 손을 담갔다 주무르기'
+    ],
+    depts: ['정형외과', '재활의학과', '신경외과'],
+    redFlags: [
+      '손가락이 저리고 밤에 손이 저려 깨는 경우(터널 증후군 의심)',
+      '손에 힘이 빠져 물건을 자주 떨어뜨리는 경우'
+    ],
+    build: (s) => ({ tubes: [
+      { pts: [[s*0.240,1.005,0.014],[s*0.246,0.94,0.016],[s*0.250,0.86,0.018],[s*0.255,0.78,0.024],[s*0.260,0.725,0.028]], radii: [0.024,0.027,0.024,0.018,0.012] }
+    ], blobs: [] })
+  });
+
+  // ---- 골반 / 하체 ----
+  addM({
+    id: 'gluteus', name: '대둔근', short: '대둔근', region: '엉덩이', group: 'glute', color: MC.glute,
+    summary: '엉덩이 뒤쪽을 덮는 큰 근육으로, 오래 앉아 있거나 계단·스쿼트 후 엉덩이가 묵직하게 아픈 부위입니다.',
+    causes: [
+      { title: '장시간 앉아 있는 좌골·둔근 압박', desc: '의자에 오래 앉으면 엉덩이 근육이 눌려 뻐근하고 저릿해집니다.' },
+      { title: '스쿼트·달리기 과부하', desc: '엉덩이를 많이 쓰는 운동 후 계단을 오를 때 묵직하게 아파요.' },
+      { title: '허리 디스크 연관 엉덩이 통증', desc: '허리에서 내려오는 통증이 엉덩이 한쪽에 집중되기도 합니다.' }
+    ],
+    actions: [
+      '의자에서 40분마다 일어나 엉덩이 풀기',
+      '무릎을 가슴으로 당겨 엉덩이 스트레칭 20초',
+      '마사지볼로 엉덩이 깊은 뭉침 풀기'
+    ],
+    depts: ['정형외과', '재활의학과', '신경외과'],
+    redFlags: [
+      '엉덩이에서 다리 뒤로 찌릿하게 내려가는 통증과 저림',
+      '엉덩이·사타구니 감각이 무뎌지고 대소변 조절이 힘든 경우'
+    ],
+    build: (s) => ({ tubes: [
+      { pts: [[s*0.032,0.860,-0.070],[s*0.072,0.830,-0.072],[s*0.112,0.792,-0.062],[s*0.138,0.752,-0.036],[s*0.146,0.720,-0.012]], radii: [0.028,0.040,0.044,0.038,0.024], opts: { flatNormal: [0,0,-1], flatK: 0.72 } }
+    ], blobs: [] })
+  });
+
+  addM({
+    id: 'rectus_femoris', name: '대퇴직근 (대퇴사두근)', short: '대퇴직근', region: '허벅지 앞 중앙', group: 'leg', color: MC.leg,
+    summary: '허벅지 앞 중앙을 세로로 지나는 근육으로, 뛰거나 계단을 오를 때 허벅지 앞이 당기고 아픈 부위입니다.',
+    causes: [
+      { title: '달리기·등산·계단 오르기 과부하', desc: '무릎을 들어 올리는 동작을 반복하면 허벅지 앞 중앙이 뻐근해집니다.' },
+      { title: '갑작스러운 스프린트로 근육 염좌', desc: '준비 없이 빨리 뛰면 허벅지 앞 근육이 늘어나며 찌릿한 통증이 생겨요.' },
+      { title: '장시간 앉아 고관절 앞 굳음', desc: '오래 앉아 있으면 고관절 앞이 굳어 일어날 때 허벅지 앞이 당깁니다.' }
+    ],
+    actions: [
+      '엎드리거나 서서 발뒤꿈치를 엉덩이로 당겨 20초 스트레칭',
+      '뛰기·계단 운동을 며칠 중단하고 휴식하기',
+      '온찜질하기, 초기 부음이 있으면 냉찜질하기'
+    ],
+    depts: ['정형외과', '재활의학과'],
+    redFlags: [
+      '걷기 힘들 정도의 통증과 부어오름, 멍이 드는 경우',
+      '무릎을 굽히거나 펴는 힘이 빠지는 경우'
+    ],
+    build: (s) => ({ tubes: [
+      { pts: [[s*0.082,0.745,0.046],[s*0.084,0.69,0.058],[s*0.086,0.63,0.056],[s*0.088,0.575,0.046]], radii: [0.018,0.028,0.026,0.016] }
+    ], blobs: [] })
+  });
+
+  addM({
+    id: 'vastus_lateralis', name: '대퇴사두근 외측광근', short: '대퇴사두근 외측', region: '허벅지 앞 바깥쪽', group: 'leg', color: MC.leg,
+    summary: '허벅지 앞 바깥쪽을 차지하는 큰 근육으로, 계단·스쿼트 후 바깥 허벅지가 뻐근한 부위입니다.',
+    causes: [
+      { title: '스쿼트·레그프레스 과부하', desc: '무릎을 굽히는 운동 후 바깥 허벅지가 묵직하고 당깁니다.' },
+      { title: '오래 걷거나 뛴 뒤 근육 피로', desc: '장시간 보행 후 허벅지 바깥이 뻐근하고 누르면 아파요.' },
+      { title: '장경대 마찰·무릎 바깥 자극', desc: '무릎 바깥쪽과 허벅지 바깥을 따라 당김이 올 수 있어요.' }
+    ],
+    actions: [
+      '옆으로 누워 위쪽 다리를 뒤로 당겨 앞바깥 허벅지 스트레칭 20초',
+      '폼롤러로 허벅지 바깥을 천천히 굴리기',
+      '운동 강도를 낮추고 온찜질하기'
+    ],
+    depts: ['정형외과', '재활의학과'],
+    redFlags: [
+      '무릎이 붓고 잠기거나 체중을 싣지 못하는 경우',
+      '허벅지가 심하게 붓고 단단해지는 경우'
+    ],
+    build: (s) => ({ tubes: [
+      { pts: [[s*0.126,0.735,0.020],[s*0.136,0.68,0.026],[s*0.130,0.625,0.028],[s*0.110,0.575,0.030]], radii: [0.020,0.030,0.028,0.018] }
+    ], blobs: [] })
+  });
+
+  addM({
+    id: 'vastus_medialis', name: '대퇴사두근 내측광근', short: '대퇴사두근 내측', region: '허벅지 안쪽·무릎 위', group: 'leg', color: MC.leg,
+    summary: '무릎 위 안쪽에 물방울 모양으로 붙은 근육으로, 스쿼트 후 무릎 안쪽 위가 뻐근한 부위입니다.',
+    causes: [
+      { title: '무릎을 깊이 굽히는 운동 과부하', desc: '깊은 스쿼트·런지 후 무릎 위 안쪽이 뻐근하고 아파요.' },
+      { title: '계단 내려가기 반복', desc: '내려올 때 무릎을 버텨주느라 안쪽 근육이 빨리 피로해집니다.' },
+      { title: '무릎 관절 불안정·연골 자극', desc: '무릎이 불안정하면 안쪽 근육이 보상 작용으로 더 뭉칠 수 있어요.' }
+    ],
+    actions: [
+      '등을 벽에 대고 무릎을 30~45도만 구부렸다 펴기(무리 금지)',
+      '대퇴사두근을 이완하는 가벼운 스트레칭하기',
+      '냉찜질과 온찜질을 번갈아 하며 경과 보기'
+    ],
+    depts: ['정형외과', '재활의학과'],
+    redFlags: [
+      '무릎이 잠기거나 툭 빠지는 느낌이 반복되는 경우',
+      '무릎 안쪽이 붓고 열감이 있는 경우'
+    ],
+    build: (s) => ({ tubes: [
+      { pts: [[s*0.048,0.685,0.036],[s*0.050,0.635,0.048],[s*0.056,0.585,0.044]], radii: [0.018,0.024,0.018] }
+    ], blobs: [] })
+  });
+
+  addM({
+    id: 'hamstring', name: '햄스트링', short: '햄스트링', region: '허벅지 뒤쪽', group: 'leg', color: MC.leg,
+    summary: '허벅지 뒤쪽을 따라 붙은 근육으로, 다리를 앞으로 뻗거나 숙일 때 허벅지 뒤가 당기고 아픈 부위입니다.',
+    causes: [
+      { title: '달리기·볼링·전방 스트레칭 과부하', desc: '빠르게 달리거나 무리하게 다리를 뻗으면 허벅지 뒤가 당겨요.' },
+      { title: '오래 앉아 햄스트링 단축', desc: '의자에 오래 앉으면 허벅지 뒤가 짧아져 허리를 숙일 때 당깁니다.' },
+      { title: '급격한 방향 전환·근육 염좌', desc: '스포츠 중 방향을 갑자기 바꾸면 근육이 늘어나며 찌릿할 수 있어요.' }
+    ],
+    actions: [
+      '다리를 앞으로 뻗고 허리를 곧게 편 채 상체를 천천히 숙여 20초',
+      '격한 운동을 중단하고 초기에는 냉찜질, 이후 온찜질하기',
+      '가벼운 걷기로 혈액 순환 돕기'
+    ],
+    depts: ['정형외과', '재활의학과'],
+    redFlags: [
+      '근육이 뚝 끊어지는 느낌과 함께 멍이 드는 경우',
+      '다리 뒤가 심하게 붓고 붉어지며 열감이 있는 경우'
+    ],
+    build: (s) => ({ tubes: [
+      { pts: [[s*0.072,0.755,-0.040],[s*0.078,0.69,-0.050],[s*0.082,0.62,-0.048],[s*0.086,0.575,-0.036]], radii: [0.022,0.030,0.028,0.016] }
+    ], blobs: [] })
+  });
+
+  addM({
+    id: 'adductor', name: '대퇴내전근', short: '대퇴내전근', region: '허벅지 안쪽(사타구니)', group: 'leg', color: MC.leg,
+    summary: '사타구니에서 무릎 안쪽까지 이어지는 허벅지 안쪽 근육으로, 다리를 벌리거나 옆으로 움직일 때 아픈 부위입니다.',
+    causes: [
+      { title: '축구·스쿼트·승마 등 다리 벌리기 과부하', desc: '다리를 벌리고 버티는 동작 후 사타구니 안쪽이 당기고 아파요.' },
+      { title: '갑자기 다리를 벌리거나 미끄러질 때 염좌', desc: '다리를 옆으로 쭉 벌린 채 넘어지면 안쪽 근육이 늘어납니다.' },
+      { title: '고관절 주변 긴장', desc: '고관절이 뻣뻣하면 보상으로 안쪽 근육이 더 뭉치기 쉬워요.' }
+    ],
+    actions: [
+      '등을 벽에 기대고 다리를 벌려 안쪽이 당기는 지점에서 15초 유지',
+      '격한 운동을 쉬고 초기에는 냉찜질하기',
+      '가벼운 다리 벌리기로 서서히 회복하기'
+    ],
+    depts: ['정형외과', '재활의학과'],
+    redFlags: [
+      '사타구니 통증과 함께 고환이나 아랫배가 부어오르는 경우',
+      '다리를 벌리지 못하고 걷기 힘들 정도로 아픈 경우'
+    ],
+    build: (s) => ({ tubes: [
+      { pts: [[s*0.024,0.795,0.010],[s*0.034,0.72,0.014],[s*0.044,0.65,0.012],[s*0.052,0.58,0.006]], radii: [0.018,0.028,0.026,0.014] }
+    ], blobs: [] })
+  });
+
+  addM({
+    id: 'gastroc_medial', name: '비복근 내측', short: '비복근 내측', region: '종아리 안쪽', group: 'leg', color: MC.leg,
+    summary: '종아리 안쪽의 볼록한 근육으로, 뛰거나 오래 걸은 뒤 종아리가 당기고 쥐가 나는 부위입니다.',
+    causes: [
+      { title: '달리기·등산·줄넘기 과부하', desc: '발끝으로 밀어내는 동작을 반복하면 종아리 안쪽이 뻐근해집니다.' },
+      { title: '수분·전해질 부족으로 쥐', desc: '물이나 염분이 부족하면 밤에 종아리가 갑자기 당기며 쥐가 나요.' },
+      { title: '종아리 근육 염좌', desc: '갑작스러운 출발 후 종아리가 찢어지듯 아프고 걸을 때 더 심해져요.' }
+    ],
+    actions: [
+      '벽을 짚고 아픈 다리를 뒤로 뻗어 종아리 스트레칭 20초',
+      '발끝을 몸 쪽으로 천천히 당겨 쥐 풀기',
+      '따뜻한 물로 족욕하고 부드럽게 마사지하기'
+    ],
+    depts: ['정형외과', '재활의학과'],
+    redFlags: [
+      '한쪽 종아리가 심하게 붓고 뜨겁고 붉어지는 경우(혈전 의심)',
+      '걸을 수 없을 정도의 통증과 멍이 있는 경우'
+    ],
+    build: (s) => ({ tubes: [
+      { pts: [[s*0.070,0.535,-0.030],[s*0.066,0.48,-0.038],[s*0.070,0.42,-0.040],[s*0.084,0.365,-0.032],[s*0.090,0.33,-0.020]], radii: [0.014,0.026,0.028,0.020,0.009] }
+    ], blobs: [] })
+  });
+
+  addM({
+    id: 'gastroc_lateral', name: '비복근 외측', short: '비복근 외측', region: '종아리 바깥쪽', group: 'leg', color: MC.leg,
+    summary: '종아리 바깥쪽 근육으로, 계단 내려가기나 달리기 후 바깥 종아리가 뻐근한 부위입니다.',
+    causes: [
+      { title: '달리기·계단 내려가기 반복', desc: '내려갈 때 종아리 바깥쪽이 계속 버텨주느라 금방 피로해져요.' },
+      { title: '평발·잘못된 보행 습관', desc: '발이 바깥으로 쏠리며 걸으면 종아리 바깥 근육에 부담이 집중됩니다.' },
+      { title: '발목 관절 불안정', desc: '발목을 자주 접질리면 보상 작용으로 바깥 종아리가 뭉칠 수 있어요.' }
+    ],
+    actions: [
+      '벽을 짚고 종아리 스트레칭을 좌우 20초씩 반복하기',
+      '발목을 천천히 돌려 가동 범위 회복하기',
+      '온찜질과 휴식으로 뭉침 풀기'
+    ],
+    depts: ['정형외과', '재활의학과'],
+    redFlags: [
+      '발목 바깥이 부어오르고 멍이 드는 경우(인대 손상 의심)',
+      '종아리 붓기와 호흡곤란이 함께 있는 경우'
+    ],
+    build: (s) => ({ tubes: [
+      { pts: [[s*0.108,0.535,-0.026],[s*0.114,0.48,-0.034],[s*0.112,0.425,-0.036],[s*0.100,0.37,-0.028],[s*0.092,0.33,-0.018]], radii: [0.014,0.024,0.026,0.018,0.009] }
+    ], blobs: [] })
+  });
+
+  addM({
+    id: 'tibialis_anterior', name: '전경골근', short: '전경골근', region: '정강이 앞쪽', group: 'leg', color: MC.leg,
+    summary: '정강이뼈 바깥 앞쪽 근육으로, 오래 걷거나 뛴 뒤 정강이가 쥐어짜듯 아픈(신 스플린트) 부위입니다.',
+    causes: [
+      { title: '갑자기 걷기·달리기 거리 늘리기(신 스플린트)', desc: '운동량을 갑자기 늘리면 정강이 앞쪽이 뻐근하고 날카롭게 아파요.' },
+      { title: '단단한 바닥·낡은 신발', desc: '충격을 흡수하지 못하는 신발로 오래 걸으면 정강이에 부담이 쌓입니다.' },
+      { title: '발목을 자주 접질리는 습관', desc: '발목이 불안정하면 앞정강이 근육이 보상하며 피로해집니다.' }
+    ],
+    actions: [
+      '무릎을 꿇고 앉아 발등을 바닥에 대어 정강이 스트레칭 20초',
+      '운동량을 줄이고 쿠션 있는 신발로 교체하기',
+      '정강이에 냉찜질 10분 후 온찜질로 풀기'
+    ],
+    depts: ['정형외과', '재활의학과'],
+    redFlags: [
+      '정강이 통증이 가만히 있어도 심하거나 쉬어도 낫지 않는 경우',
+      '발이 저리고 감각이 무뎌지는 경우(신경 압박 의심)'
+    ],
+    build: (s) => ({ tubes: [
+      { pts: [[s*0.100,0.50,0.032],[s*0.096,0.43,0.034],[s*0.092,0.33,0.030],[s*0.088,0.22,0.024],[s*0.086,0.125,0.018]], radii: [0.012,0.018,0.018,0.014,0.009] }
+    ], blobs: [] })
+  });
+
+  // ---- Build paired muscle entries (metadata + uploaded meshes + pick spheres) ----
+  const MUSCLES = [];
+  function buildMuscleLayer() {
+    for (const base of MUSCLE_BASES) {
+      for (const s of [-1, 1]) {
+        const suffix = s < 0 ? '_r' : '_l';
+        const prefix = s < 0 ? '오른쪽' : '왼쪽';
+        const sideName = s < 0 ? '본인 오른쪽' : '본인 왼쪽';
+        const def = base.build(s);
+        const parts = [];
+        const pick = [];
+        for (const t of def.tubes) {
+          const opts = Object.assign({ samplesPerSeg: 5, seg: 10 }, t.opts || {});
+          const g = tubeG(t.pts, t.radii, opts);
+          parts.push({ mesh: uploadG(g), color: base.color });
+          for (let i = 0; i < t.pts.length; i++) {
+            pick.push({ p: t.pts[i].slice(), r: Math.max(t.radii[i] * 1.12, 0.012) });
+            if (i < t.pts.length - 1) {
+              const a = t.pts[i], b = t.pts[i + 1];
+              pick.push({ p: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2], r: Math.max((t.radii[i] + t.radii[i + 1]) * 0.56, 0.011) });
+            }
+          }
+        }
+        for (const b of def.blobs) {
+          parts.push({ mesh: muscleBoxMesh, isBlob: true, pos: b.pos.slice(), scale: b.scale.slice(), rot: b.rot || null, color: base.color });
+          pick.push({ p: b.pos.slice(), r: Math.max(b.scale[0], b.scale[1], b.scale[2]) * 0.95 });
+        }
+        let cx = 0, cy = 0, cz = 0, w = 0;
+        for (const pk of pick) { cx += pk.p[0] * pk.r; cy += pk.p[1] * pk.r; cz += pk.p[2] * pk.r; w += pk.r; }
+        cx /= w || 1; cy /= w || 1; cz /= w || 1;
+        let viewYaw = 0;
+        if (Math.abs(cx) > 0.185) viewYaw = cx > 0 ? 1.25 : -1.25;
+        else if (cz < -0.012) viewYaw = Math.PI;
+        MUSCLES.push({
+          id: base.id + suffix,
+          baseId: base.id,
+          name: prefix + ' ' + base.name,
+          short: base.short,
+          side: sideName,
+          depthLabel: '근육층 · ' + base.region,
+          group: base.group,
+          summary: base.summary,
+          causes: base.causes,
+          actions: base.actions,
+          depts: base.depts,
+          redFlags: base.redFlags,
+          color: base.color,
+          parts,
+          pick,
+          centroid: [cx, cy, cz],
+          viewYaw
+        });
+      }
+    }
+  }
+  buildMuscleLayer();
+
+
+  /* =====================================================================
+     5. CAMERA, STATE & PICKING
+  ===================================================================== */
   const state = {
     yaw: 0.0,
     pitch: 0.08,
@@ -2039,9 +3493,9 @@
     targetPitch: 0.08,
     targetDist: 2.35,
     targetCenter: [0.0, 1.02, 0.0],
-    mode: 'xray', // 'outer' | 'xray' | 'inner'
+    mode: 'xray', // 'skin' | 'muscle' | 'xray' | 'inner'
     depth: 0.38,  // 0 (surface) -> 1 (deep back)
-    selected: null, // { id, name, side, depthLabel, pos, ... }
+    selected: null,
     pinPos: null,
     feeling: '묵직함',
     intensity: 5,
@@ -2109,6 +3563,28 @@
     return t;
   }
 
+  // Ray-ellipsoid intersection with optional rotation (mat3 column-major)
+  function intersectEllipsoidRot(ro, rd, pos, scale, rot) {
+    if (!rot) return intersectEllipsoid(ro, rd, pos, scale);
+    const rt = M3.transpose(rot);
+    const rel = [ro[0] - pos[0], ro[1] - pos[1], ro[2] - pos[2]];
+    const lro = M3.apply(rt, rel);
+    const lrd = M3.apply(rt, rd);
+    return intersectEllipsoid(lro, lrd, [0, 0, 0], scale);
+  }
+
+  // Ray-sphere intersection (nearest positive t)
+  function intersectSphere(ro, rd, center, radius) {
+    const ox = ro[0] - center[0], oy = ro[1] - center[1], oz = ro[2] - center[2];
+    const b = 2 * (ox*rd[0] + oy*rd[1] + oz*rd[2]);
+    const c = ox*ox + oy*oy + oz*oz - radius*radius;
+    const disc = b*b - 4*c;
+    if (disc < 0) return null;
+    const t = (-b - Math.sqrt(disc)) / 2;
+    if (t < 0.05) return null;
+    return t;
+  }
+
   // Outer body picking volumes for ray-casting
   const OUTER_VOLUMES = [
     { pos: [0, 1.62, 0.0], scale: [0.085, 0.13, 0.098] }, // head
@@ -2139,58 +3615,62 @@
     const rLen = Math.hypot(fx - eye[0], fy - eye[1], fz - eye[2]) || 1;
     const rd = [(fx - eye[0])/rLen, (fy - eye[1])/rLen, (fz - eye[2])/rLen];
 
-    // If inner or xray mode, check internal organs first (respecting depth slider!)
-    let bestOrgan = null;
-    if (state.mode === 'inner' || state.mode === 'xray') {
+    // --- Organ picking (xray / inner modes, respecting depth peel) ---
+    if (state.mode === 'xray' || state.mode === 'inner') {
+      let bestOrgan = null;
       for (const org of INTERNAL_ORGANS) {
-        // In xray mode with high depth slider, allow clicking deeper organs cleanly through front ones
-        const fadeOut = state.depth > org.depthOrder + 0.22;
-        if (fadeOut && state.mode !== 'outer') continue;
-        const hitT = intersectEllipsoid(eye, rd, org.pos, [
-          org.scale[0] * 1.18,
-          org.scale[1] * 1.18,
-          org.scale[2] * 1.18
-        ]);
-        if (hitT !== null && (!bestOrgan || hitT < bestOrgan.t)) {
-          bestOrgan = { t: hitT, org };
+        const gm = ORGAN_MESH[org.id];
+        if (!gm) continue;
+        const isSel = state.selected && state.selected.id === org.id;
+        const fadedOut = state.depth > org.depthOrder + 0.30 && !isSel;
+        if (fadedOut) continue;
+        const vols = gm.pick || [{ offset: [0, 0, 0], scale: org.scale }];
+        for (const v of vols) {
+          const pos = [org.pos[0] + v.offset[0], org.pos[1] + v.offset[1], org.pos[2] + v.offset[2]];
+          const sc = [v.scale[0] * 1.15, v.scale[1] * 1.15, v.scale[2] * 1.15];
+          const t = intersectEllipsoidRot(eye, rd, pos, sc, v.rot || null);
+          if (t !== null && (!bestOrgan || t < bestOrgan.t)) bestOrgan = { t, org };
         }
+      }
+      if (bestOrgan) {
+        const hitPos = [eye[0] + rd[0] * bestOrgan.t, eye[1] + rd[1] * bestOrgan.t, eye[2] + rd[2] * bestOrgan.t];
+        selectRegion(bestOrgan.org, hitPos);
+        return;
       }
     }
 
-    if (bestOrgan && (state.mode === 'inner' || state.mode === 'xray')) {
-      const hitPos = [
-        eye[0] + rd[0] * bestOrgan.t,
-        eye[1] + rd[1] * bestOrgan.t,
-        eye[2] + rd[2] * bestOrgan.t
-      ];
-      selectRegion(bestOrgan.org, hitPos);
-      return;
+    // --- Muscle picking (muscle mode) ---
+    if (state.mode === 'muscle') {
+      let bestMuscle = null;
+      for (const m of MUSCLES) {
+        for (const pk of m.pick) {
+          const t = intersectSphere(eye, rd, pk.p, pk.r * 1.06);
+          if (t !== null && (!bestMuscle || t < bestMuscle.t)) bestMuscle = { t, m };
+        }
+      }
+      if (bestMuscle) {
+        const hitPos = [eye[0] + rd[0] * bestMuscle.t, eye[1] + rd[1] * bestMuscle.t, eye[2] + rd[2] * bestMuscle.t];
+        selectRegion(bestMuscle.m, hitPos);
+        return;
+      }
     }
 
-    // Fallback to outer body shell
+    // --- Fallback: outer body shell classification ---
     let bestOuter = null;
     for (const v of OUTER_VOLUMES) {
       const t = intersectEllipsoid(eye, rd, v.pos, v.scale);
-      if (t !== null && (!bestOuter || t < bestOuter.t)) {
-        bestOuter = { t };
-      }
+      if (t !== null && (!bestOuter || t < bestOuter.t)) bestOuter = { t };
     }
-
     if (bestOuter) {
-      const hp = [
-        eye[0] + rd[0] * bestOuter.t,
-        eye[1] + rd[1] * bestOuter.t,
-        eye[2] + rd[2] * bestOuter.t
-      ];
+      const hp = [eye[0] + rd[0] * bestOuter.t, eye[1] + rd[1] * bestOuter.t, eye[2] + rd[2] * bestOuter.t];
       const info = classifyOuterHit(hp[0], hp[1], hp[2]);
       selectRegion(info, hp);
     }
   }
 
   /* =====================================================================
-     4. UI UPDATES & REGION DETAIL PANEL
+     6. UI UPDATES & REGION DETAIL PANEL
   ===================================================================== */
-
   const panel = document.getElementById('panel');
   const panelTags = document.getElementById('panel-tags');
   const panelTitle = document.getElementById('panel-title');
@@ -2204,15 +3684,18 @@
   function selectRegion(region, exactPos, keepFeeling = false) {
     hintPill.classList.add('hide');
     state.selected = region;
-    state.pinPos = exactPos ? [...exactPos] : (region.pos ? [...region.pos] : [0, 1.0, 0.05]);
+    state.pinPos = exactPos ? [...exactPos] : (region.pos ? [...region.pos] : (region.centroid ? [...region.centroid] : [0, 1.0, 0.05]));
     if (!keepFeeling) {
       state.feeling = '묵직함';
       state.intensity = 5;
     }
 
-    // Highlight quick chip if matches organ
-    document.querySelectorAll('#quick-regions .chip').forEach(c => {
-      c.classList.toggle('active', c.dataset.pick === region.id);
+    // Highlight matching quick chip (organ / muscle / skin rows)
+    document.querySelectorAll('.quick-regions .chip').forEach(c => {
+      const pickMatch = c.dataset.pick && c.dataset.pick === region.id;
+      const baseMatch = c.dataset.base && region.id && (region.id === c.dataset.base || region.id.indexOf(c.dataset.base + '_') === 0);
+      const skinMatch = c.dataset.skin && c.dataset.skin === region.id;
+      c.classList.toggle('active', !!(pickMatch || baseMatch || skinMatch));
     });
 
     panelTags.innerHTML = `
@@ -2350,51 +3833,66 @@
   });
   document.getElementById('btn-reset').addEventListener('click', () => setView('front'));
 
-  // Mode Tabs
-  function setMode(mode) {
-    state.mode = mode;
-    document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
-    const slider = document.getElementById('depth-slider');
-    if (mode === 'outer') {
-      state.depth = 0.0;
-      slider.value = 0;
-    } else if (mode === 'xray') {
-      if (state.depth < 0.25) { state.depth = 0.38; slider.value = 38; }
-    } else if (mode === 'inner') {
-      if (state.depth < 0.45) { state.depth = 0.48; slider.value = 48; }
-    }
-    updateDepthLabel();
-  }
-  document.querySelectorAll('.mode-btn').forEach(btn => {
-    btn.addEventListener('click', () => setMode(btn.dataset.mode));
-  });
-
-  // Depth Slider
+  // ---- Mode Tabs: 피부(skin) / 근육(muscle) / 투시(xray) / 장기(inner) ----
   const depthSlider = document.getElementById('depth-slider');
   const depthText = document.getElementById('depth-text');
+
+  function refreshModeUi(mode) {
+    document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
+    const qOrgans = document.getElementById('quick-organs');
+    const qMuscles = document.getElementById('quick-muscles');
+    const qSkin = document.getElementById('quick-skin');
+    if (qOrgans) qOrgans.classList.toggle('hidden', !(mode === 'xray' || mode === 'inner'));
+    if (qMuscles) qMuscles.classList.toggle('hidden', mode !== 'muscle');
+    if (qSkin) qSkin.classList.toggle('hidden', mode !== 'skin');
+    window.__painMapStatus.mode = mode;
+  }
+
   function updateDepthLabel() {
     const v = Math.round(state.depth * 100);
-    if (v < 15) depthText.textContent = '겉(피부·근육)';
+    if (state.mode === 'skin') depthText.textContent = '피부 표면';
+    else if (state.mode === 'muscle') depthText.textContent = '근육층';
+    else if (v < 15) depthText.textContent = '피부 바로 아래';
     else if (v < 45) depthText.textContent = '전면 장기';
     else if (v < 70) depthText.textContent = '중앙 심부';
     else depthText.textContent = '등쪽 장기·척추';
   }
+
+  function setMode(mode) {
+    if (mode === 'outer') mode = 'skin';
+    state.mode = mode;
+    if (mode === 'skin' || mode === 'muscle') {
+      state.depth = 0.0;
+      depthSlider.value = 0;
+    } else if (mode === 'xray') {
+      if (state.depth < 0.25) { state.depth = 0.38; depthSlider.value = 38; }
+    } else if (mode === 'inner') {
+      if (state.depth < 0.45) { state.depth = 0.48; depthSlider.value = 48; }
+    }
+    refreshModeUi(mode);
+    updateDepthLabel();
+  }
+
+  document.querySelectorAll('.mode-btn').forEach(btn => {
+    btn.addEventListener('click', () => setMode(btn.dataset.mode));
+  });
+
   depthSlider.addEventListener('input', () => {
     state.depth = Number(depthSlider.value) / 100;
-    if (state.depth > 0.12 && state.mode === 'outer') {
+    if (state.depth > 0.12 && (state.mode === 'skin' || state.mode === 'muscle')) {
       state.mode = 'xray';
-      document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === 'xray'));
+      refreshModeUi('xray');
     }
     updateDepthLabel();
   });
   updateDepthLabel();
 
-  // Quick organ pick chips
-  document.querySelectorAll('#quick-regions .chip').forEach(chip => {
+  // ---- Organ quick chips ----
+  document.querySelectorAll('#quick-organs .chip').forEach(chip => {
     chip.addEventListener('click', () => {
       const org = INTERNAL_ORGANS.find(o => o.id === chip.dataset.pick);
       if (!org) return;
-      if (state.mode === 'outer') setMode('xray');
+      if (state.mode === 'skin' || state.mode === 'muscle') setMode('xray');
       // Focus camera naturally toward front or back depending on organ depth
       if (org.depthOrder >= 0.72) {
         state.targetYaw = Math.PI;
@@ -2405,6 +3903,51 @@
       state.targetDist = 1.15;
       state.targetCenter = [org.pos[0] * 0.4, org.pos[1], 0.0];
       selectRegion(org, org.pos);
+    });
+  });
+
+  // ---- Muscle quick chips (choose side currently facing camera) ----
+  document.querySelectorAll('#quick-muscles .chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      const baseId = chip.dataset.base;
+      const eyeX = state.target[0] + state.dist * Math.cos(state.pitch) * Math.sin(state.yaw);
+      const suffix = eyeX >= 0 ? '_l' : '_r';
+      const m = MUSCLES.find(x => x.id === baseId + suffix) || MUSCLES.find(x => x.baseId === baseId);
+      if (!m) return;
+      if (state.mode !== 'muscle') setMode('muscle');
+      state.targetYaw = m.viewYaw;
+      state.targetPitch = 0.04;
+      state.targetDist = 1.05;
+      state.targetCenter = [m.centroid[0] * 0.55, m.centroid[1], 0.0];
+      selectRegion(m, m.centroid);
+    });
+  });
+
+  // ---- Skin quick chips ----
+  const SKIN_PRESETS = [
+    { label: '머리', pos: [0, 1.66, 0.07] },
+    { label: '목', pos: [0, 1.46, 0.045] },
+    { label: '가슴', pos: [0.05, 1.27, 0.10] },
+    { label: '배', pos: [0, 1.00, 0.10] },
+    { label: '허리(등)', pos: [0, 0.96, -0.09] },
+    { label: '팔', pos: [0.235, 1.12, 0.03] },
+    { label: '손목·손', pos: [0.258, 0.78, 0.02] },
+    { label: '허벅지', pos: [0.085, 0.64, 0.06] },
+    { label: '무릎', pos: [0.088, 0.55, 0.055] },
+    { label: '종아리', pos: [0.090, 0.32, 0.045] },
+    { label: '발목·발', pos: [0.092, 0.10, 0.02] }
+  ];
+  document.querySelectorAll('#quick-skin .chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      const preset = SKIN_PRESETS[Number(chip.dataset.skin)];
+      if (!preset) return;
+      if (state.mode !== 'skin') setMode('skin');
+      const info = classifyOuterHit(preset.pos[0], preset.pos[1], preset.pos[2]);
+      state.targetYaw = info.id === 'outer_lower_back' ? Math.PI : 0;
+      state.targetPitch = 0.04;
+      state.targetDist = 1.25;
+      state.targetCenter = [preset.pos[0] * 0.5, preset.pos[1], 0];
+      selectRegion(info, preset.pos);
     });
   });
 
@@ -2446,13 +3989,22 @@
         const item = state.logs[Number(row.dataset.idx)];
         if (!item) return;
         histModal.classList.remove('open');
+        const legacyMode = item.mode === 'outer' ? 'skin' : item.mode;
+        const muscle = MUSCLES.find(m => m.id === item.regionId);
         const org = INTERNAL_ORGANS.find(o => o.id === item.regionId);
-        if (item.mode) setMode(item.mode);
-        if (org) {
+        if (muscle) {
+          if (state.mode !== 'muscle') setMode('muscle');
+          selectRegion(muscle, item.pos);
+          state.targetCenter = [muscle.centroid[0] * 0.55, muscle.centroid[1], 0];
+          state.targetDist = 1.1;
+          state.targetYaw = muscle.viewYaw;
+        } else if (org) {
+          if (legacyMode) setMode(legacyMode);
           selectRegion(org, item.pos);
           state.targetCenter = [org.pos[0] * 0.4, org.pos[1], 0];
           state.targetDist = 1.25;
         } else {
+          if (legacyMode) setMode(legacyMode);
           selectRegion(classifyOuterHit(item.pos[0], item.pos[1], item.pos[2]), item.pos);
         }
       });
@@ -2468,9 +4020,8 @@
   });
 
   /* =====================================================================
-     5. POINTER CONTROLS (Drag rotate, Pinch zoom, Wheel zoom, Tap pick)
+     7. POINTER CONTROLS (Drag rotate, Pinch zoom, Wheel zoom, Tap pick)
   ===================================================================== */
-
   const pointers = new Map();
   let dragStart = null;
   let moved = false;
@@ -2529,9 +4080,8 @@
   }, { passive: false });
 
   /* =====================================================================
-     6. RENDER LOOP
+     8. RENDER LOOP
   ===================================================================== */
-
   const orientLeft = document.getElementById('orient-left');
   const orientRight = document.getElementById('orient-right');
 
@@ -2547,6 +4097,8 @@
     gl.viewport(0, 0, w, h);
     return rect;
   }
+
+  const SHELL_MESHES = [torsoMesh, headMesh, armR, armL, legR, legL];
 
   function render(nowMs) {
     const t = nowMs * 0.001;
@@ -2571,72 +4123,118 @@
     gl.enable(gl.DEPTH_TEST);
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    gl.disable(gl.CULL_FACE);
 
     const { eye, vp } = getCameraMatrices(rect.width, rect.height);
     gl.uniformMatrix4fv(loc.uVP, false, vp);
     gl.uniform3fv(loc.uEye, eye);
 
-    // 1. Subtle radiology floor ring
-    drawMesh(floorRing, [0, 0, 0], [1, 1, 1], [0.22, 0.42, 0.58], 0.28, 0.5, 0, 0.15);
+    const mode = state.mode;
+    const showOrgans = mode === 'xray' || mode === 'inner';
 
-    // 2. Internal Spine Nodes (always subtly visible in xray/inner mode)
-    if (state.mode !== 'outer') {
-      const spineAlpha = state.mode === 'inner' ? 0.85 : Math.min(0.85, 0.28 + state.depth * 0.6);
-      const isSpineSel = state.selected && state.selected.id.startsWith('spine_');
-      for (const sp of spineNodes) {
-        drawMesh(sphereMesh, sp, [0.022, 0.017, 0.020], [0.88, 0.90, 0.85], spineAlpha, 0.15, isSpineSel ? 0.5 : 0, 0);
-      }
-    }
+    // 0. Subtle radiology floor ring
+    drawMesh(floorRing, [0, 0, 0], [1, 1, 1], [0.22, 0.42, 0.58], 0.28, 0.5, 0, 0.15, { pattern: 0 });
 
-    // 3. Internal Organs (sorted far-to-near relative to camera)
-    if (state.mode !== 'outer') {
+    // 1. Internal Organs (xray / inner), sorted far-to-near
+    if (showOrgans) {
       const organsSorted = [...INTERNAL_ORGANS].sort((a, b) => {
         const da = (a.pos[0]-eye[0])**2 + (a.pos[1]-eye[1])**2 + (a.pos[2]-eye[2])**2;
         const db = (b.pos[0]-eye[0])**2 + (b.pos[1]-eye[1])**2 + (b.pos[2]-eye[2])**2;
         return db - da;
       });
-
       const breath = 1.0 + Math.sin(t * 1.9) * 0.032;
       const pulse = 1.0 + Math.pow(Math.max(0, Math.sin(t * 4.5)), 6) * 0.065;
 
       for (const org of organsSorted) {
+        const gm = ORGAN_MESH[org.id];
+        if (!gm || !gm.parts.length) continue;
         const isSel = state.selected && state.selected.id === org.id;
-        // Depth peeling: fade front organs as user slides depth slider deeper
-        let alpha = state.mode === 'inner' ? 0.96 : 0.88;
+        let alpha = mode === 'inner' ? 0.96 : 0.88;
         if (state.depth > org.depthOrder + 0.16 && !isSel) {
-          alpha *= Math.max(0.12, 1.0 - (state.depth - (org.depthOrder + 0.16)) * 2.2);
+          alpha *= Math.max(0.10, 1.0 - (state.depth - (org.depthOrder + 0.16)) * 2.2);
         }
-
-        let sx = org.scale[0], sy = org.scale[1], sz = org.scale[2];
-        if (org.breath) { sx *= breath; sy *= breath; sz *= breath; }
-        if (org.pulse) { sx *= pulse; sy *= pulse; sz *= pulse; }
-
-        const hl = isSel ? 0.65 : 0.0;
-        const em = isSel ? 0.35 + Math.sin(t * 5) * 0.15 : 0.06;
-        drawMesh(sphereMesh, org.pos, [sx, sy, sz], org.color, alpha, 0.25, hl, em);
+        const anim = org.breath ? breath : (org.pulse ? pulse : 1.0);
+        const hl = isSel ? 0.62 : 0.0;
+        const em = isSel ? 0.30 + Math.sin(t * 5) * 0.15 : 0.05;
+        const depthWrite = alpha > 0.55;
+        if (!depthWrite) gl.depthMask(false);
+        for (const part of gm.parts) {
+          const col = part.color || org.color;
+          const ps = part.scale || [1, 1, 1];
+          const po = part.offset || [0, 0, 0];
+          const sc = [ps[0] * anim, ps[1] * anim, ps[2] * anim];
+          const offArr = [po[0] * anim, po[1] * anim, po[2] * anim];
+          drawMesh(
+            part.mesh, org.pos, sc, col,
+            part.alpha != null ? alpha * part.alpha : alpha,
+            part.fresnel != null ? part.fresnel : 0.25,
+            hl, em,
+            { rot: part.rot || undefined, offset: offArr, pattern: part.pattern || 0 }
+          );
+        }
+        if (!depthWrite) gl.depthMask(true);
       }
     }
 
-    // 4. Outer Human Body Shell (Opaque in outer mode, frosted Fresnel glass in xray/inner!)
-    const shellAlpha = state.mode === 'outer' ? 0.96 : (state.mode === 'inner' ? 0.11 : Math.max(0.12, 0.38 - state.depth * 0.28));
-    const shellColor = state.mode === 'outer' ? [0.76, 0.81, 0.86] : [0.58, 0.78, 0.92];
-    const shellFresnel = state.mode === 'outer' ? 0.22 : 0.72;
+    // 2. Striated Muscle Layer (muscle mode)
+    if (mode === 'muscle') {
+      const ms = MUSCLES.slice().sort((a, b) => {
+        const da = (a.centroid[0]-eye[0])**2 + (a.centroid[1]-eye[1])**2 + (a.centroid[2]-eye[2])**2;
+        const db = (b.centroid[0]-eye[0])**2 + (b.centroid[1]-eye[1])**2 + (b.centroid[2]-eye[2])**2;
+        return db - da;
+      });
+      gl.depthMask(true);
+      for (const m of ms) {
+        const isSel = state.selected && state.selected.id === m.id;
+        const hl = isSel ? 0.55 : 0.0;
+        const em = isSel ? 0.16 + Math.sin(t * 5) * 0.07 : 0.025;
+        for (const part of m.parts) {
+          if (part.isBlob) {
+            drawMesh(part.mesh, [0, 0, 0], part.scale, part.color, 1.0, 0.20, hl, em,
+              { offset: part.pos, rot: part.rot || undefined, pattern: 1 });
+          } else {
+            drawMesh(part.mesh, [0, 0, 0], [1, 1, 1], part.color, 1.0, 0.20, hl, em, { pattern: 1 });
+          }
+        }
+      }
+    }
 
+    // 3. Skeletal depth reference (ribcage · sternum · clavicles · spine · pelvis) in xray / inner
+    if (showOrgans) {
+      const selId = state.selected ? state.selected.id : '';
+      const spineAlpha = mode === 'inner' ? 0.42 : Math.min(0.46, 0.18 + state.depth * 0.22);
+      const ribAlpha = mode === 'inner' ? 0.30 : Math.min(0.36, 0.13 + state.depth * 0.18);
+      const boneCol = [0.93, 0.91, 0.85];
+      gl.depthMask(false);
+      drawMesh(skeleton.spine, [0, 0, 0], [1, 1, 1], boneCol, spineAlpha, 0.20, selId.indexOf('spine_') === 0 ? 0.55 : 0, 0.04, { pattern: 2 });
+      drawMesh(skeleton.ribs, [0, 0, 0], [1, 1, 1], boneCol, ribAlpha, 0.22, 0, 0.03, { pattern: 2 });
+      drawMesh(skeleton.pelvis, [0, 0, 0], [1, 1, 1], boneCol, ribAlpha, 0.22, 0, 0.03, { pattern: 2 });
+      gl.depthMask(true);
+    }
+
+    // 4. Outer Human Body Shell (opaque skin / faint over muscles / frosted glass in xray & inner)
+    let shellAlpha, shellColor, shellFresnel;
+    if (mode === 'skin') {
+      shellAlpha = 0.97; shellColor = [0.78, 0.83, 0.88]; shellFresnel = 0.24;
+    } else if (mode === 'muscle') {
+      shellAlpha = 0.085; shellColor = [0.72, 0.82, 0.90]; shellFresnel = 0.55;
+    } else if (mode === 'inner') {
+      shellAlpha = 0.10; shellColor = [0.58, 0.78, 0.92]; shellFresnel = 0.72;
+    } else {
+      shellAlpha = Math.max(0.12, 0.38 - state.depth * 0.28); shellColor = [0.58, 0.78, 0.92]; shellFresnel = 0.72;
+    }
     if (shellAlpha < 0.9) gl.depthMask(false);
-    drawMesh(torsoMesh, [0, 0, 0], [1, 1, 1], shellColor, shellAlpha, shellFresnel, 0, 0);
-    drawMesh(headMesh, [0, 0, 0], [1, 1, 1], shellColor, shellAlpha, shellFresnel, 0, 0);
-    drawMesh(armR, [0, 0, 0], [1, 1, 1], shellColor, shellAlpha, shellFresnel, 0, 0);
-    drawMesh(armL, [0, 0, 0], [1, 1, 1], shellColor, shellAlpha, shellFresnel, 0, 0);
-    drawMesh(legR, [0, 0, 0], [1, 1, 1], shellColor, shellAlpha, shellFresnel, 0, 0);
-    drawMesh(legL, [0, 0, 0], [1, 1, 1], shellColor, shellAlpha, shellFresnel, 0, 0);
+    for (const sm of SHELL_MESHES) {
+      drawMesh(sm, [0, 0, 0], [1, 1, 1], shellColor, shellAlpha, shellFresnel, 0, 0, { pattern: 4 });
+    }
     gl.depthMask(true);
 
     // 5. 3D Pain Pin Marker (always visible on top with pulsing halo)
     if (state.pinPos) {
       gl.disable(gl.DEPTH_TEST);
       const halo = 1.0 + (Math.sin(t * 5.0) * 0.5 + 0.5) * 0.75;
-      drawMesh(sphereMesh, state.pinPos, [0.022 * halo, 0.022 * halo, 0.022 * halo], [1.0, 0.32, 0.44], 0.32, 0.4, 0, 0.6);
-      drawMesh(sphereMesh, state.pinPos, [0.015, 0.015, 0.015], [1.0, 0.28, 0.42], 1.0, 0.2, 0, 0.75);
+      drawMesh(sphereMesh, state.pinPos, [0.022 * halo, 0.022 * halo, 0.022 * halo], [1.0, 0.32, 0.44], 0.32, 0.4, 0, 0.6, { pattern: 0 });
+      drawMesh(sphereMesh, state.pinPos, [0.015, 0.015, 0.015], [1.0, 0.28, 0.42], 1.0, 0.2, 0, 0.75, { pattern: 0 });
       gl.enable(gl.DEPTH_TEST);
 
       const sp = projectToScreen(state.pinPos, vp, rect);
@@ -2650,11 +4248,27 @@
       pinTooltip.style.display = 'none';
     }
 
+    // Diagnostics for automated visual verification
+    const st = window.__painMapStatus;
+    st.frames = (st.frames || 0) + 1;
+    if (st.frames % 60 === 1) {
+      const err = gl.getError();
+      if (err) st.glError = err;
+    }
+
     requestAnimationFrame(render);
   }
 
+  // Boot
+  refreshModeUi(state.mode);
+  setMode('xray');
+  window.__painMapStatus.organCount = INTERNAL_ORGANS.length;
+  window.__painMapStatus.muscleCount = MUSCLES.length;
+  window.__painMapStatus.skeletonMeshes = 3;
   requestAnimationFrame(render);
+  window.__painMapStatus.ready = true;
 })();
+
 </script>
 </body>
 </html>
