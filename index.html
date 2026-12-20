@@ -1909,9 +1909,9 @@
         specAmt = 0.28;
         specPow = 24.0;
       } else if (uPattern < 4.5) {
-        // 4: frosted glass body shell
-        float f = sin(vWorld.y * 145.0 + sin(vWorld.x * 90.0)) * sin(vWorld.z * 120.0 + vWorld.y * 60.0);
-        baseCol = uColor * (0.93 + 0.07 * f);
+        // 4: frosted glass body shell (soft, low-contrast frost)
+        float f = sin(vWorld.y * 42.0 + sin(vWorld.x * 26.0) * 1.2) * sin(vWorld.z * 38.0 + vWorld.y * 20.0);
+        baseCol = uColor * (0.968 + 0.032 * f);
         rim = pow(1.0 - ndv, 1.8);
       } else if (uPattern < 5.5) {
         // 5: cerebellum horizontal ridges
